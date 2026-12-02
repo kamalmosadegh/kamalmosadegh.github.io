@@ -1,0 +1,65 @@
+{
+  "source": "backtest — not live results",
+  "window": "2026-06-01 00:00:00 .. 2026-12-02 23:59:59 Asia/Tehran",
+  "n": 59,
+  "decided": 22,
+  "wins": 7,
+  "losses": 15,
+  "expired": 37,
+  "winRatePct": 31.8,
+  "avgR": 0.32,
+  "totalR": 7.1,
+  "profitFactor": 1.47,
+  "perAsset": {
+    "XAU/USD": {
+      "n": 59,
+      "decided": 22,
+      "wins": 7,
+      "losses": 15,
+      "winRatePct": 31.8,
+      "avgR": 0.32
+    }
+  },
+  "perModel": {
+    "LEGACY_FALLBACK": {
+      "n": 49,
+      "decided": 12,
+      "wins": 3,
+      "losses": 9,
+      "winRatePct": 25,
+      "avgR": -0.25
+    },
+    "TURTLE_SOUP": {
+      "n": 2,
+      "decided": 2,
+      "wins": 1,
+      "losses": 1,
+      "winRatePct": 50,
+      "avgR": 6.59
+    },
+    "SILVER_BULLET": {
+      "n": 2,
+      "decided": 2,
+      "wins": 1,
+      "losses": 1,
+      "winRatePct": 50,
+      "avgR": 0.15
+    },
+    "ICT_2022_NY": {
+      "n": 5,
+      "decided": 5,
+      "wins": 2,
+      "losses": 3,
+      "winRatePct": 40,
+      "avgR": -0.48
+    },
+    "ICT_2022_LONDON": {
+      "n": 1,
+      "decided": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRatePct": 0,
+      "avgR": -1
+    }
+  }
+}
