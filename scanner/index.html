@@ -1,0 +1,2030 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Kill Zone Scanner — Telegram Mini App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: dark;
+        /* All-black theme — fixed palette, independent of Telegram theme vars */
+        --bg: #000000;
+        --surface: #0a0a0b;
+        --card: #080809;
+        --card-2: #0d0d0f;
+        --text: #f2f4f2;
+        --hint: #8f979e;
+        --link: #4da3e8;
+        --btn: #2481cc;
+        --btn-text: #ffffff;
+        --border: rgba(255, 255, 255, 0.09);
+        --green: #3ecf7e;
+        --green-2: #2bb866;
+        --green-bg: rgba(62, 207, 126, 0.12);
+        --amber: #e0a93e;
+        --amber-bg: rgba(224, 169, 62, 0.13);
+        --red: #e05252;
+        --red-bg: rgba(224, 82, 82, 0.14);
+        --gold: #e8b93c;
+        --gold-2: #f0c94e;
+        --gray-bg: rgba(255, 255, 255, 0.07);
+        --shadow: 0 10px 26px -16px rgba(0, 0, 0, 0.9);
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      * { box-sizing: border-box; }
+
+      /* One-screen fit: the whole UI is sized in rem, and the root size steps
+         down on shorter viewports so every block stays visible with no scroll. */
+      html { font-size: 16px; }
+      @media (max-height: 930px) and (min-width: 521px) { html { font-size: 14px; } }
+      @media (max-width: 520px) and (max-height: 900px) { html { font-size: 11.5px; } }
+      @media (max-width: 520px) and (max-height: 800px) { html { font-size: 11px; } }
+      @media (max-height: 720px) { html { font-size: 12px; } }
+      @media (max-height: 640px) { html { font-size: 11px; } }
+
+      html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+      body {
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.35;
+        -webkit-font-smoothing: antialiased;
+      }
+      button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+      /* Single-viewport shell: fills the screen exactly, never scrolls */
+      .wrap {
+        height: 100dvh; max-width: 600px; margin: 0 auto;
+        padding: calc(0.42rem + env(safe-area-inset-top)) 0.65rem calc(0.42rem + env(safe-area-inset-bottom));
+        display: flex; flex-direction: column; gap: 0.26rem;
+      }
+      .wrap > * { flex: none; min-height: 0; }
+      .wrap > .grow { flex: 1 1 auto; display: flex; flex-direction: column; }
+
+      /* ---------- Entrance motion ---------- */
+      @keyframes riseIn { from { opacity: 0; transform: translateY(14px) scale(0.99); } to { opacity: 1; transform: none; } }
+      .load-in { animation: riseIn 0.6s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 80ms); }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative; overflow: hidden; border-radius: 1rem;
+        padding: 0.5rem 0.7rem 0.45rem; color: #f2f6f3; isolation: isolate;
+        border: 1px solid var(--border);
+        background:
+          radial-gradient(320px 170px at 88% -30px, rgba(232, 185, 60, 0.20), transparent 65%),
+          radial-gradient(280px 180px at 0% 115%, rgba(46, 204, 113, 0.16), transparent 65%),
+          linear-gradient(140deg, #071410 0%, #050a08 48%, #04070c 100%);
+        box-shadow: var(--shadow);
+      }
+      .hero-candles { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 3.4rem; opacity: 0.4; z-index: -1; }
+      .hero-line { stroke-dasharray: 640; stroke-dashoffset: 640; animation: drawLine 3.2s var(--ease-out) 0.5s forwards, lineGlow 5s ease-in-out 3.8s infinite alternate; }
+      @keyframes drawLine { to { stroke-dashoffset: 0; } }
+      @keyframes lineGlow { from { opacity: 0.75; } to { opacity: 1; } }
+      .hero-scanline {
+        position: absolute; top: 0; bottom: 0; width: 60px; z-index: -1; pointer-events: none;
+        background: linear-gradient(90deg, transparent, rgba(140, 240, 190, 0.10), transparent);
+        animation: sweep 7s linear infinite;
+      }
+      @keyframes sweep { from { left: -80px; } to { left: 110%; } }
+      .radar {
+        position: absolute; top: 0.55rem; right: 0.65rem; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+        border: 1px solid rgba(140, 240, 190, 0.35); overflow: hidden;
+        background:
+          radial-gradient(circle, transparent 31%, rgba(140, 240, 190, 0.16) 32%, transparent 33%),
+          radial-gradient(circle, transparent 64%, rgba(140, 240, 190, 0.16) 65%, transparent 66%),
+          rgba(6, 20, 14, 0.55);
+      }
+      .radar::before {
+        content: ""; position: absolute; inset: 0; border-radius: 50%;
+        background: conic-gradient(from 0deg, rgba(94, 234, 160, 0.55), rgba(94, 234, 160, 0.06) 70deg, transparent 90deg);
+        animation: radarSpin 3.6s linear infinite;
+      }
+      .radar::after {
+        content: ""; position: absolute; top: 50%; left: 50%; width: 5px; height: 5px; margin: -2.5px;
+        border-radius: 50%; background: #5eeaa0; box-shadow: 0 0 10px #5eeaa0;
+      }
+      .radar .blip { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-2); animation: blip 3.6s ease-out infinite; }
+      .radar .blip.b1 { top: 0.6rem; left: 1.5rem; }
+      .radar .blip.b2 { top: 1.5rem; left: 0.65rem; animation-delay: 1.4s; }
+      @keyframes radarSpin { to { transform: rotate(360deg); } }
+      @keyframes blip { 0%, 55% { opacity: 0; transform: scale(0.4); } 70% { opacity: 1; transform: scale(1.25); } 100% { opacity: 0; transform: scale(1.7); } }
+
+      .hero h1 { font-size: 1.12rem; font-weight: 900; margin: 0 0 0.15rem; letter-spacing: -0.01em; line-height: 1.15; padding-right: 3.4rem; }
+      .hero h1 .gold { color: var(--gold-2); }
+      .hero p { margin: 0; color: rgba(226, 238, 231, 0.82); font-size: 0.72rem; line-height: 1.3; padding-right: 3.4rem; }
+      .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin-top: 0.4rem; }
+      .hero-status {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px; padding: 0.14rem 0.6rem; font-size: 0.7rem; font-weight: 700; color: #eaf5ee;
+      }
+      .live-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #8b96a3; flex: none; }
+      .live-dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid currentColor; opacity: 0; }
+      .live-dot.on { background: #3ddc78; color: rgba(61, 220, 120, 0.55); }
+      .live-dot.on::after { animation: ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
+      .live-dot.wait { background: var(--gold-2); color: rgba(232, 185, 60, 0.5); }
+      .live-dot.wait::after { animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+      @keyframes ping { 0% { transform: scale(0.45); opacity: 0.9; } 80%, 100% { transform: scale(1.15); opacity: 0; } }
+      .hero-pills { display: contents; }
+      .hero-pills span {
+        font-size: 0.66rem; font-weight: 700; color: rgba(234, 245, 238, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.13); background: rgba(255, 255, 255, 0.05);
+        border-radius: 999px; padding: 0.1rem 0.5rem;
+      }
+      .hero-pills b { color: var(--gold-2); font-variant-numeric: tabular-nums; }
+      .tg-badge {
+        display: none; font-size: 0.68rem; font-weight: 700;
+        color: #9be7bb; background: rgba(61, 220, 120, 0.13); border: 1px solid rgba(61, 220, 120, 0.35);
+        border-radius: 999px; padding: 0.12rem 0.6rem; align-items: center; gap: 6px;
+      }
+      .tg-badge.on { display: inline-flex; animation: riseIn 0.5s var(--ease-out) both; }
+      .tg-badge svg { flex: none; }
+      @media (max-width: 480px) { .hero-pills { display: none; } }
+
+      /* ---------- Cards ---------- */
+      section.card {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 0.9rem; padding: 0.45rem 0.65rem; box-shadow: var(--shadow);
+      }
+      section.card h2 { font-size: 0.88rem; font-weight: 800; margin: 0 0 0.25rem; display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+      section.card h2 .h-ic {
+        width: 1.35rem; height: 1.35rem; border-radius: 0.45rem; display: inline-flex; align-items: center; justify-content: center;
+        background: var(--green-bg); color: var(--green); flex: none;
+      }
+      section.card h2 .h-ic svg { width: 0.95rem; height: 0.95rem; }
+      section.card h2 .h-ic.gold { background: var(--amber-bg); color: var(--gold); }
+      section.card h2 .h-ic.blue { background: var(--gray-bg); color: var(--link); }
+      section.card h2 .h-note { margin-left: auto; font-size: 0.64rem; font-weight: 600; color: var(--hint); text-align: right; }
+      .muted { color: var(--hint); font-size: 0.8rem; }
+      .small { font-size: 0.72rem; }
+
+      /* ---------- Live kill-zone status ---------- */
+      .clock-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; }
+      .clock-col { text-align: right; flex: none; }
+      .clock { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; letter-spacing: 0.01em; }
+      .clock .sec { color: var(--green); }
+      .tz-note { font-size: 0.58rem; color: var(--hint); margin-top: 0.1rem; white-space: nowrap; }
+      .tz-select {
+        margin-top: 0.18rem; max-width: 10rem; font-size: 0.58rem; font-weight: 600; font-family: inherit;
+        color: var(--hint); background: var(--surface); border: 1px solid var(--border);
+        border-radius: 0.4rem; padding: 0.12rem 0.25rem; cursor: pointer;
+      }
+      .zone-state { font-weight: 800; font-size: 0.86rem; display: flex; align-items: center; gap: 0.45rem; line-height: 1.25; }
+      .zone-state.active { color: var(--green); }
+      .countdown { color: var(--hint); font-size: 0.72rem; margin-top: 0.1rem; font-variant-numeric: tabular-nums; line-height: 1.3; }
+      .zone-progress { height: 5px; border-radius: 99px; background: var(--gray-bg); margin-top: 0.3rem; overflow: hidden; }
+      .zone-progress .fill {
+        height: 100%; width: 0%; border-radius: 99px;
+        background: linear-gradient(90deg, var(--gold-2), var(--gold));
+        transition: width 1s linear;
+      }
+      .zone-progress .fill.active { background: linear-gradient(90deg, #2fbf71, var(--green)); }
+      .zone-progress-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 0.12rem; font-size: 0.64rem; color: var(--hint); font-variant-numeric: tabular-nums; }
+      .zone-progress-meta .pct { font-weight: 700; color: var(--text); }
+
+      /* 24-hour timeline */
+      .day-track { position: relative; height: 1.1rem; border-radius: 0.45rem; background: var(--surface); border: 1px solid var(--border); margin-top: 0.3rem; }
+      .day-seg {
+        position: absolute; top: 2px; bottom: 2px; border-radius: 4px;
+        background: var(--gray-bg); border: 1px solid var(--border);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.55rem; font-weight: 800; color: var(--hint);
+        white-space: nowrap; overflow: hidden;
+        transition: background 0.5s, color 0.5s, border-color 0.5s, box-shadow 0.5s;
+      }
+      .day-seg.active { background: var(--green); border-color: var(--green); color: #04150b; box-shadow: 0 0 0 4px var(--green-bg), 0 4px 14px -4px var(--green); }
+      .now-marker { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--gold); border-radius: 2px; transition: left 1s linear; z-index: 2; }
+      .now-marker::before {
+        content: ""; position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
+        width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--amber-bg);
+      }
+      .day-hours { display: flex; justify-content: space-between; font-size: 0.56rem; color: var(--hint); margin-top: 0.12rem; font-variant-numeric: tabular-nums; }
+
+      .zone-bar { display: flex; gap: 0.35rem; margin-top: 0.3rem; }
+      .zone-seg {
+        flex: 1; text-align: center; border: 1px solid var(--border); border-radius: 0.6rem;
+        padding: 0.15rem 0.15rem; font-size: 0.68rem; background: var(--surface); line-height: 1.25;
+        transition: border-color 0.45s, background 0.45s, transform 0.45s var(--ease-out), box-shadow 0.45s;
+      }
+      .zone-seg b { font-size: 0.74rem; transition: color 0.45s; }
+      .zone-seg span { color: var(--hint); font-variant-numeric: tabular-nums; font-size: 0.64rem; display: block; }
+      .zone-seg.active { border-color: var(--green); background: var(--green-bg); transform: translateY(-2px); box-shadow: 0 8px 18px -10px var(--green); }
+      .zone-seg.active b { color: var(--green); }
+
+      /* ---------- Scan ---------- */
+      .scan-card { position: relative; }
+      .scan-btn {
+        position: relative; overflow: hidden; width: 100%; border: none; border-radius: 0.8rem;
+        background: linear-gradient(135deg, var(--btn), #1b6fb8); color: var(--btn-text);
+        font-size: 0.95rem; font-weight: 800; padding: 0.5rem 1rem; min-height: 2.5rem;
+        display: flex; align-items: center; justify-content: center; gap: 0.55rem;
+        box-shadow: 0 12px 24px -12px var(--btn);
+        transition: transform 0.15s var(--ease-out), box-shadow 0.3s, background 0.4s, opacity 0.3s;
+      }
+      .scan-btn::after {
+        content: ""; position: absolute; top: 0; bottom: 0; width: 46px; pointer-events: none;
+        background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+        transform: skewX(-18deg); left: -70px;
+        animation: btnShine 4.5s ease-in-out infinite;
+      }
+      @keyframes btnShine { 0%, 55% { left: -70px; } 85%, 100% { left: 115%; } }
+      .scan-btn:active { transform: scale(0.975); }
+      .scan-btn:disabled { opacity: 0.6; cursor: default; }
+      .scan-btn.hot { background: linear-gradient(135deg, #22b364, var(--green-2)); animation: hotPulse 2s ease-in-out infinite; }
+      @keyframes hotPulse {
+        0%, 100% { box-shadow: 0 12px 24px -12px var(--green), 0 0 0 0 rgba(34, 179, 100, 0.45); }
+        50% { box-shadow: 0 12px 24px -12px var(--green), 0 0 0 9px rgba(34, 179, 100, 0); }
+      }
+      .scan-btn.sent { background: linear-gradient(135deg, #22b364, var(--green-2)); animation: none; }
+      .spinner {
+        width: 20px; height: 20px; border-radius: 50%; flex: none; display: none;
+        border: 2.5px solid rgba(255, 255, 255, 0.35); border-top-color: #fff;
+        animation: spin 0.7s linear infinite;
+      }
+      .scan-btn.sending .spinner { display: block; }
+      .scan-btn.sending .scan-ic { display: none; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      /* Feedback overlays the card below so showing it never pushes content off-screen */
+      .scan-msg {
+        position: absolute; left: 0.7rem; right: 0.7rem; top: calc(100% - 0.3rem); z-index: 6;
+        font-size: 0.78rem; display: none; border-radius: 0.6rem; padding: 0.45rem 0.7rem;
+        box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.9);
+      }
+      .scan-msg.show { display: block; animation: riseIn 0.45s var(--ease-out) both; }
+      .scan-msg.ok { background: #0d2b1a; color: var(--green); font-weight: 700; border: 1px solid rgba(62, 207, 126, 0.4); }
+      .scan-msg.warn { background: #2b2110; color: var(--amber); font-weight: 700; border: 1px solid rgba(224, 169, 62, 0.4); }
+      .scan-note { margin: 0.35rem 0 0; }
+
+      /* ---------- Setup card ---------- */
+      .setup {
+        position: relative; border-radius: 0.8rem; padding: 0.5rem 0.65rem; margin-bottom: 0.4rem; overflow: hidden;
+        background: linear-gradient(var(--card-2), var(--card-2)) padding-box,
+                    linear-gradient(135deg, var(--green), rgba(232, 185, 60, 0.55)) border-box;
+        border: 1.5px solid transparent;
+      }
+      .setup::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(240px 120px at 100% 0%, var(--green-bg), transparent 70%);
+      }
+      .setup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; }
+      .setup-sym { font-size: 1rem; font-weight: 900; letter-spacing: 0.01em; }
+      .dir {
+        background: linear-gradient(135deg, #22b364, var(--green-2)); color: #fff; font-weight: 800; font-size: 0.72rem;
+        border-radius: 999px; padding: 0.14rem 0.7rem; display: inline-flex; align-items: center; gap: 6px;
+        box-shadow: 0 6px 14px -6px var(--green);
+      }
+      .setup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3rem 0.7rem; margin-top: 0.4rem; font-size: 0.84rem; position: relative; }
+      .setup-grid .k { color: var(--hint); font-size: 0.6rem; display: block; line-height: 1.2; }
+      .setup-grid .v { font-weight: 800; font-variant-numeric: tabular-nums; font-size: 0.84rem; line-height: 1.25; }
+      .setup-grid .v.up { color: var(--green); }
+      .meters { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 0.45rem; position: relative; }
+      .meter-row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0.1rem 0.5rem; font-size: 0.7rem; }
+      .meter-row .mk { color: var(--hint); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .meter-row .mv { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+      .meter { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: var(--gray-bg); overflow: hidden; }
+      .meter .fill {
+        height: 100%; width: 0%; border-radius: 99px;
+        background: linear-gradient(90deg, #2fbf71, var(--green));
+        transition: width 1.15s var(--ease-out) 0.15s;
+      }
+      .meter .fill.gold { background: linear-gradient(90deg, var(--gold-2), var(--gold)); }
+      .meters.play .fill { width: var(--w); }
+
+      /* Other assets from the last scan — grouped one-line summaries */
+      .scan-groups { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.7rem; }
+      .sgroup { display: flex; align-items: baseline; gap: 0.4rem; min-width: 0; }
+      .sgroup .dot { transform: translateY(-1px); }
+      .sgroup b { font-weight: 800; white-space: nowrap; }
+      .sgroup .syms { color: var(--hint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--hint); flex: none; }
+      .dot.g { background: var(--green); }
+      .dot.a { background: var(--amber); }
+      .scan-note-2 { margin: 0.3rem 0 0; }
+
+      /* ---------- Assets ---------- */
+      .asset-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 0 0.8rem; min-height: 0; }
+      @media (min-width: 560px) { .asset-grid { grid-template-columns: repeat(3, 1fr); } }
+      .asset-row {
+        display: flex; align-items: center; gap: 0.4rem; padding: 0.12rem 0.1rem;
+        border-bottom: 1px solid var(--border); min-width: 0;
+        animation: riseIn 0.55s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms);
+      }
+      .asset-row:nth-last-child(-n+2) { border-bottom: none; }
+      @media (min-width: 560px) { .asset-row:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); } .asset-row:nth-last-child(-n+3) { border-bottom: none; } }
+      .asset-ic {
+        width: 1.3rem; height: 1.3rem; border-radius: 0.45rem; flex: none;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--gray-bg); color: var(--hint);
+      }
+      .asset-ic svg { width: 0.95rem; height: 0.95rem; }
+      .asset-ic.gold { background: var(--amber-bg); color: var(--gold); }
+      .asset-ic.green { background: var(--green-bg); color: var(--green); }
+      .asset-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.08rem; justify-content: center; }
+      .asset-top { display: flex; align-items: center; gap: 0.3rem; min-width: 0; }
+      .dir-badge {
+        font-size: 0.54rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1.5;
+        border-radius: 999px; padding: 0 0.38rem; flex: none;
+        background: var(--gray-bg); color: var(--hint);
+      }
+      .dir-badge.long { background: var(--green-bg); color: var(--green); }
+      .dir-badge.short { background: var(--red-bg); color: var(--red); }
+      .asset-live {
+        font-size: 0.58rem; color: var(--hint); line-height: 1.3;
+        font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .asset-live b { color: var(--text); font-weight: 700; }
+
+      /* ---------- Live scan states & alerts ---------- */
+      .live-state { font-size: 0.74rem; font-weight: 700; line-height: 1.35; }
+      .live-state.err { color: var(--amber); }
+      .live-state.ok { color: var(--hint); font-weight: 600; }
+      .alerts-list { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.3rem; }
+      .alerts-list:empty { margin-top: 0; }
+      .alert-row {
+        display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;
+        font-size: 0.72rem; border: 1px solid rgba(62, 207, 126, 0.35); background: var(--green-bg);
+        border-radius: 0.6rem; padding: 0.3rem 0.55rem;
+      }
+      .alert-row b { font-weight: 800; }
+      .alert-row .a-meta { color: var(--hint); font-variant-numeric: tabular-nums; }
+      .mini-scan.refreshing { opacity: 0.55; pointer-events: none; }
+      .scan-btn.refreshing .spinner { display: block; }
+      .scan-btn.refreshing .scan-ic { display: none; }
+      .asset-sym { font-weight: 800; font-size: 0.78rem; line-height: 1.2; white-space: nowrap; }
+      .asset-name { color: var(--hint); font-size: 0.6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .mini-scan {
+        border: 1px solid var(--border); background: var(--surface); color: var(--link);
+        border-radius: 0.5rem; font-size: 0.7rem; font-weight: 700; padding: 0.22rem 0.55rem; min-height: 1.65rem; white-space: nowrap;
+        transition: transform 0.15s var(--ease-out), background 0.2s, color 0.2s, border-color 0.2s;
+      }
+      .mini-scan:active { background: var(--link); color: #fff; border-color: var(--link); transform: scale(0.94); }
+
+      /* ---------- Bottom strip: connect + risk, compressed to fit one screen ---------- */
+      .foot-strip {
+        border: 1px solid var(--border); border-radius: 0.8rem; background: var(--card);
+        padding: 0.38rem 0.65rem; font-size: 0.64rem; line-height: 1.32; color: var(--hint);
+        display: flex; flex-direction: column; gap: 0.15rem;
+      }
+      .foot-strip b { color: var(--text); }
+      .foot-strip .warn-line b { color: var(--amber); }
+      .foot-strip code { background: var(--gray-bg); border-radius: 5px; padding: 0 5px; font-size: 0.92em; font-weight: 700; color: var(--text); }
+
+      /* ---------- Streak pill ---------- */
+      .streak-pill {
+        display: none; font-size: 0.66rem; font-weight: 800; color: var(--gold-2);
+        border: 1px solid rgba(232, 185, 60, 0.45); background: rgba(232, 185, 60, 0.10);
+        border-radius: 999px; padding: 0.1rem 0.55rem; font-variant-numeric: tabular-nums;
+      }
+      .streak-pill.on { display: inline-flex; animation: riseIn 0.5s var(--ease-out) both; }
+
+      /* ---------- Track record (stats) ---------- */
+      .stat-line { font-size: 0.7rem; line-height: 1.35; margin-top: 0.18rem; font-variant-numeric: tabular-nums; }
+      .stat-line .lead { font-weight: 800; }
+      .stat-tag {
+        display: inline-block; font-size: 0.55rem; font-weight: 800; letter-spacing: 0.05em;
+        border-radius: 4px; padding: 0.06rem 0.35rem; margin-right: 0.35rem; vertical-align: 1px;
+        background: var(--amber-bg); color: var(--gold);
+      }
+      .stat-tag.live { background: var(--green-bg); color: var(--green); }
+      .stat-caveat { font-size: 0.64rem; color: var(--amber); line-height: 1.3; margin-top: 0.15rem; }
+      .stat-caveat:empty { display: none; }
+
+      /* ---------- Direction filter & follow ---------- */
+      .dir-filter { display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; margin: 0.05rem 0 0.25rem; }
+      .df-label { font-size: 0.62rem; font-weight: 700; color: var(--hint); }
+      .fchip {
+        border: 1px solid var(--border); background: var(--surface); color: var(--hint);
+        font-size: 0.62rem; font-weight: 700; border-radius: 999px; padding: 0.13rem 0.55rem; min-height: 1.35rem;
+        transition: background 0.2s, color 0.2s, border-color 0.2s;
+      }
+      .fchip.on { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+      .df-hint { margin-left: auto; font-size: 0.6rem; color: var(--hint); }
+      @media (max-width: 480px) { .df-hint { display: none; } }
+      .asset-row { cursor: pointer; }
+      .follow-star { display: none; color: var(--gold); flex: none; align-items: center; }
+      .follow-star svg { width: 0.7rem; height: 0.7rem; }
+      .asset-row.followed .follow-star { display: inline-flex; }
+      .asset-row.followed { background: linear-gradient(90deg, rgba(232, 185, 60, 0.09), transparent 72%); }
+      .asset-row.followed .asset-sym { color: var(--gold-2); }
+      .asset-row.dim { opacity: 0.38; }
+
+      /* ---------- Hero verdict ---------- */
+      .hero-verdict {
+        margin-top: 0.38rem; display: flex; align-items: center; gap: 0.42rem;
+        font-size: 0.72rem; font-weight: 700; line-height: 1.3; color: rgba(234, 245, 238, 0.92);
+      }
+      .hero-verdict .v-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-2); flex: none; }
+      .hero-verdict.hot { color: var(--green); }
+      .hero-verdict.hot .v-dot { background: var(--green); box-shadow: 0 0 9px var(--green); }
+
+      /* ---------- "I took it" journal entry ---------- */
+      .take-btn {
+        margin-left: auto; flex: none;
+        border: 1px solid rgba(62, 207, 126, 0.55); background: rgba(62, 207, 126, 0.16); color: var(--green);
+        font-size: 0.66rem; font-weight: 800; border-radius: 999px; padding: 0.16rem 0.62rem; min-height: 1.5rem;
+        transition: transform 0.15s var(--ease-out), background 0.2s;
+      }
+      .take-btn:active { transform: scale(0.93); }
+      .take-btn.logged { border-color: var(--border); background: var(--gray-bg); color: var(--hint); }
+      .take-form {
+        border: 1px solid var(--border); background: var(--card-2); border-radius: 0.6rem;
+        padding: 0.4rem 0.55rem; display: flex; flex-direction: column; gap: 0.32rem;
+        animation: riseIn 0.4s var(--ease-out) both;
+      }
+      .tf-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.4rem; }
+      .tf-field label { display: block; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.04em; color: var(--hint); margin-bottom: 0.12rem; }
+      .tf-field input {
+        width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 0.45rem;
+        color: var(--text); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.72rem; font-weight: 600;
+        padding: 0.28rem 0.4rem; min-height: 1.85rem;
+      }
+      .tf-field input:focus { outline: none; border-color: var(--green); }
+      .tf-note { font-size: 0.6rem; color: var(--hint); line-height: 1.3; }
+      .tf-note.err { color: var(--red); font-weight: 700; }
+      .tf-actions { display: flex; gap: 0.4rem; }
+      .tf-save {
+        background: var(--green-2); color: #fff; border: 1px solid transparent;
+        font-size: 0.7rem; font-weight: 800; border-radius: 0.5rem; padding: 0.32rem 0.8rem; min-height: 1.9rem;
+      }
+      .tf-save:active { transform: scale(0.95); }
+      .tf-cancel {
+        background: var(--surface); color: var(--hint); border: 1px solid var(--border);
+        font-size: 0.7rem; font-weight: 700; border-radius: 0.5rem; padding: 0.32rem 0.8rem; min-height: 1.9rem;
+      }
+
+      /* ---------- My Scoreboard ---------- */
+      .stat-tag.mine { background: rgba(77, 163, 232, 0.16); color: var(--link); }
+      section.card.score-card { padding-top: 0.38rem; padding-bottom: 0.38rem; }
+      section.card.score-card h2 { margin-bottom: 0.1rem; }
+      .journal-list { display: flex; flex-direction: column; }
+      .j-empty { font-size: 0.7rem; color: var(--hint); line-height: 1.35; padding: 0.05rem 0; }
+      .j-row {
+        display: flex; align-items: center; gap: 0.45rem; font-size: 0.68rem;
+        padding: 0.2rem 0; border-bottom: 1px solid var(--border); min-width: 0;
+      }
+      .j-row:last-child { border-bottom: none; }
+      .j-sym { font-weight: 800; white-space: nowrap; }
+      .j-meta { flex: 1; min-width: 0; color: var(--hint); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .j-status { flex: none; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.04em; border-radius: 999px; padding: 0.1rem 0.5rem; font-variant-numeric: tabular-nums; }
+      .j-status.open { background: var(--gray-bg); color: var(--hint); }
+      .j-status.win { background: var(--green-bg); color: var(--green); }
+      .j-status.loss { background: var(--red-bg); color: var(--red); }
+      .j-status.exp { background: var(--amber-bg); color: var(--amber); }
+      .j-more { font-size: 0.62rem; color: var(--hint); padding-top: 0.14rem; }
+      .score-foot {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem;
+        margin-top: 0.28rem; font-size: 0.64rem; color: var(--hint);
+      }
+      .score-foot b { color: var(--text); font-variant-numeric: tabular-nums; }
+
+      /* ---------- Referral ---------- */
+      .ref-row { display: flex; align-items: center; gap: 0.6rem; }
+      .ref-main { flex: 1; min-width: 0; }
+      .ref-title { font-size: 0.8rem; font-weight: 800; }
+      .ref-text { font-size: 0.66rem; color: var(--hint); line-height: 1.3; margin-top: 0.08rem; }
+      .ref-link { font-size: 0.62rem; color: var(--link); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 0.12rem; }
+      .copy-btn {
+        flex: none; border: 1px solid transparent; background: var(--btn); color: #fff;
+        font-weight: 800; font-size: 0.72rem; border-radius: 0.55rem; padding: 0.4rem 0.85rem; min-height: 2rem;
+        transition: transform 0.15s var(--ease-out), background 0.25s;
+      }
+      .copy-btn:active { transform: scale(0.94); }
+      .copy-btn.done { background: var(--green-2); }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        .hero-line { stroke-dashoffset: 0; }
+        .meters .fill { width: var(--w); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- Hero -->
+      <header class="hero load-in" style="--i:0">
+        <svg class="hero-candles" viewBox="0 0 560 108" preserveAspectRatio="none" aria-hidden="true">
+          <g stroke-width="2">
+            <line x1="30" y1="52" x2="30" y2="88" stroke="#e05252"/><rect x="23" y="60" width="14" height="20" fill="#e05252"/>
+            <line x1="66" y1="44" x2="66" y2="80" stroke="#2fbf71"/><rect x="59" y="52" width="14" height="20" fill="#2fbf71"/>
+            <line x1="102" y1="38" x2="102" y2="74" stroke="#2fbf71"/><rect x="95" y="44" width="14" height="22" fill="#2fbf71"/>
+            <line x1="138" y1="46" x2="138" y2="78" stroke="#e05252"/><rect x="131" y="52" width="14" height="18" fill="#e05252"/>
+            <line x1="174" y1="34" x2="174" y2="66" stroke="#2fbf71"/><rect x="167" y="40" width="14" height="18" fill="#2fbf71"/>
+            <line x1="210" y1="26" x2="210" y2="60" stroke="#2fbf71"/><rect x="203" y="34" width="14" height="18" fill="#2fbf71"/>
+            <line x1="246" y1="34" x2="246" y2="64" stroke="#e05252"/><rect x="239" y="40" width="14" height="16" fill="#e05252"/>
+            <line x1="282" y1="22" x2="282" y2="54" stroke="#2fbf71"/><rect x="275" y="28" width="14" height="18" fill="#2fbf71"/>
+            <line x1="318" y1="16" x2="318" y2="48" stroke="#2fbf71"/><rect x="311" y="24" width="14" height="16" fill="#2fbf71"/>
+            <line x1="354" y1="24" x2="354" y2="52" stroke="#e05252"/><rect x="347" y="30" width="14" height="14" fill="#e05252"/>
+            <line x1="390" y1="14" x2="390" y2="44" stroke="#2fbf71"/><rect x="383" y="20" width="14" height="16" fill="#2fbf71"/>
+            <line x1="426" y1="10" x2="426" y2="38" stroke="#2fbf71"/><rect x="419" y="16" width="14" height="14" fill="#2fbf71"/>
+            <line x1="462" y1="18" x2="462" y2="46" stroke="#e05252"/><rect x="455" y="24" width="14" height="14" fill="#e05252"/>
+            <line x1="498" y1="8" x2="498" y2="36" stroke="#2fbf71"/><rect x="491" y="14" width="14" height="14" fill="#2fbf71"/>
+            <line x1="534" y1="4" x2="534" y2="30" stroke="#2fbf71"/><rect x="527" y="10" width="14" height="12" fill="#2fbf71"/>
+          </g>
+          <path class="hero-line" d="M8 84 L66 66 L138 62 L210 46 L282 40 L354 38 L426 26 L498 22 L552 12" fill="none" stroke="#e8b93c" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div class="hero-scanline" aria-hidden="true"></div>
+        <div class="radar" aria-hidden="true"><span class="blip b1"></span><span class="blip b2"></span></div>
+        <h1>Kill Zone <span class="gold">Scanner</span></h1>
+        <p>The 11 most liquid assets across prop firms — one shared scan, alerts only when a setup is valid.</p>
+        <div class="hero-meta">
+          <span class="hero-status">
+            <span class="live-dot wait" id="heroDot"></span>
+            <span id="heroState">Checking kill-zone status…</span>
+          </span>
+          <span class="hero-pills">
+            <span><b>11</b> assets</span>
+            <span><b>3</b> kill zones daily</span>
+            <span>Auto-scan every <b>30</b> min</span>
+          </span>
+          <span class="tg-badge" id="tgBadge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Connected to Telegram
+          </span>
+          <span class="streak-pill" id="streakPill">Streak: Day 1</span>
+        </div>
+        <div class="hero-verdict" id="heroVerdict"><span class="v-dot"></span><span id="heroVerdictText">Checking your assets for a setup…</span></div>
+      </header>
+
+      <!-- Live kill-zone status -->
+      <section class="card load-in" style="--i:1" aria-label="Kill-zone status">
+        <div class="clock-row">
+          <div>
+            <div class="zone-state" id="zoneState"><span class="live-dot wait" id="zoneDot"></span><span id="zoneStateText">Checking…</span></div>
+            <div class="countdown" id="zoneCountdown"></div>
+          </div>
+          <div class="clock-col">
+            <div class="clock mono" id="localClock">--:--<span class="sec">:--</span></div>
+            <div class="tz-note" id="tzNote">Your local time</div>
+            <select class="tz-select" id="tzSelect" aria-label="Display timezone">
+              <option value="">Auto — this device</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="day-track" id="dayTrack" aria-hidden="true">
+          <div class="day-seg" data-zone="asia" style="left:14.58%;width:12.5%">Asia</div>
+          <div class="day-seg" data-zone="london" style="left:43.75%;width:12.5%">London</div>
+          <div class="day-seg" data-zone="newyork" style="left:64.58%;width:12.5%">New York</div>
+          <div class="now-marker" id="nowMarker" style="left:0%"></div>
+        </div>
+        <div class="day-hours" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+
+        <div class="zone-progress"><div class="fill" id="zoneProgressFill"></div></div>
+        <div class="zone-progress-meta">
+          <span id="zoneProgressLabel">Current window progress</span>
+          <span class="pct" id="zoneProgressPct">0%</span>
+        </div>
+
+        <div class="zone-bar">
+          <div class="zone-seg" data-zone="asia"><b>Asia</b><span class="zone-times">--:-- – --:--</span></div>
+          <div class="zone-seg" data-zone="london"><b>London</b><span class="zone-times">--:-- – --:--</span></div>
+          <div class="zone-seg" data-zone="newyork"><b>New York</b><span class="zone-times">--:-- – --:--</span></div>
+        </div>
+      </section>
+
+      <!-- Refresh live data -->
+      <section class="card scan-card load-in" style="--i:2" aria-label="Refresh live data">
+        <button class="scan-btn" id="scanAllBtn" type="button">
+          <span class="spinner" aria-hidden="true"></span>
+          <svg class="scan-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span id="scanBtnLabel">Refresh</span>
+        </button>
+        <div class="scan-msg" id="scanMsg" role="status"></div>
+        <p class="muted small scan-note">
+          Refresh shows the latest shared scan<span id="refreshStamp"></span> — it only re-reads it and never starts a new scan.
+          A fresh shared scan runs every 30 minutes inside kill zones.
+        </p>
+      </section>
+
+      <!-- Latest live scan -->
+      <section class="card load-in" style="--i:3" aria-label="Latest live scan">
+        <h2>
+          <span class="h-ic gold"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>
+          Latest live scan
+          <span class="h-note" id="scanNote">Loading live scan…</span>
+        </h2>
+
+        <div class="live-state" id="liveState" role="status">Loading the latest shared scan…</div>
+        <div class="alerts-list" id="alertsList" aria-label="Alerts in the latest scan"></div>
+        <p class="muted small scan-note-2" id="liveNote"></p>
+      </section>
+
+      <!-- Track record: live ledger + backtest, always kept separate -->
+      <section class="card load-in" style="--i:4" aria-label="Track record">
+        <h2>
+          <span class="h-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11H5a2 2 0 0 0-2 2v7h6zM15 11h4a2 2 0 0 1 2 2v7h-6z"/><path d="M12 3v10"/></svg></span>
+          ZonePulse Scoreboard
+          <span class="h-note">The only kill-zone scanner that publishes its own scoreboard</span>
+        </h2>
+        <div class="stat-line" id="liveStatsLine">Loading live alert record…</div>
+        <div class="stat-line" id="myStatsLine">Loading your record…</div>
+        <div class="stat-line" id="btStatsLine">Loading backtest summary…</div>
+        <div class="stat-caveat" id="btCaveat"></div>
+      </section>
+
+      <!-- My Scoreboard: the user's own trade journal -->
+      <section class="card score-card load-in" style="--i:5" aria-label="My scoreboard">
+        <h2>
+          <span class="h-ic gold"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          My Scoreboard
+          <span class="h-note">Your record, measured</span>
+        </h2>
+        <div class="journal-list" id="journalList"></div>
+        <div class="score-foot">
+          <span title="Kill-zone scans you opened where the latest scan held no setup for the assets you follow">Setups skipped: <b id="skipCount">0</b></span>
+          <span>Not financial advice</span>
+        </div>
+      </section>
+
+      <!-- Asset list -->
+      <section class="card grow load-in" style="--i:6" aria-label="Covered assets">
+        <h2>
+          <span class="h-ic blue"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          11 covered assets
+          <span class="h-note">ETF proxies: DIA · QQQ · SPY · USO</span>
+        </h2>
+        <div class="dir-filter" role="group" aria-label="Direction filter">
+          <span class="df-label">Direction</span>
+          <button class="fchip on" type="button" data-dir="both">Both</button>
+          <button class="fchip" type="button" data-dir="long">Long only</button>
+          <button class="fchip" type="button" data-dir="short">Short only</button>
+          <span class="df-hint">Tap an asset to follow it — followed assets stay highlighted</span>
+        </div>
+        <div class="asset-grid" id="assetList"></div>
+      </section>
+
+      <!-- Referral share card -->
+      <section class="card load-in" style="--i:7" aria-label="Invite a friend">
+        <div class="ref-row">
+          <div class="ref-main">
+            <div class="ref-title">Invite a friend</div>
+            <div class="ref-text" id="refText">Your personal invite link:</div>
+            <div class="ref-link mono" id="refLink"></div>
+          </div>
+          <button class="copy-btn" id="copyRefBtn" type="button">Copy</button>
+        </div>
+      </section>
+
+      <!-- Connect + risk strip -->
+      <div class="foot-strip load-in" style="--i:8">
+        <div>
+          <b>Connect:</b> open <code>@BotFather</code> → your bot → <b>Web App</b>: register this page's public URL → set a <b>Menu Button</b> — the app then opens inside Telegram and reads the shared scan.
+        </div>
+        <div class="warn-line">
+          <b>Risk:</b> separate from the SGB challenge — that account is gold-only, one trade a day. Always check your own MT5 price before entering; public-feed prices can differ by a few dollars.
+        </div>
+        <div>
+          <b>Auto-scan:</b> every 30 minutes inside kill zones · stays silent unless it sees a valid setup.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- Telegram WebApp ---------- */
+        var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+        var inTelegram = !!(tg && tg.initData);
+        if (tg) {
+          try { tg.ready(); tg.expand(); } catch (e) {}
+        }
+        if (inTelegram) {
+          document.getElementById("tgBadge").classList.add("on");
+        }
+
+        function haptic() {
+          if (tg && tg.HapticFeedback) {
+            try { tg.HapticFeedback.impactOccurred("medium"); } catch (e) {}
+          }
+        }
+        function hapticSuccess() {
+          if (tg && tg.HapticFeedback) {
+            try {
+              if (tg.HapticFeedback.notificationOccurred) tg.HapticFeedback.notificationOccurred("success");
+              else tg.HapticFeedback.impactOccurred("light");
+            } catch (e) {}
+          }
+        }
+        function hapticSelect() {
+          if (tg && tg.HapticFeedback) {
+            try {
+              if (tg.HapticFeedback.selectionChanged) tg.HapticFeedback.selectionChanged();
+              else tg.HapticFeedback.impactOccurred("light");
+            } catch (e) {}
+          }
+        }
+
+        /* ---------- Per-user storage: Telegram CloudStorage ----------
+           CloudStorage is per-user and survives reinstalls. When the page is
+           opened outside Telegram (or CloudStorage errors), fall back to
+           in-memory state for this session only — never localStorage. */
+        var cloudStore = (tg && tg.CloudStorage) ? tg.CloudStorage : null;
+        var memStore = {};
+        function storeGet(key, cb) {
+          if (cloudStore) {
+            try {
+              cloudStore.getItem(key, function (err, val) {
+                if (!err && val !== null && val !== undefined && val !== "") cb(val);
+                else cb(memStore.hasOwnProperty(key) ? memStore[key] : null);
+              });
+              return;
+            } catch (e) {}
+          }
+          cb(memStore.hasOwnProperty(key) ? memStore[key] : null);
+        }
+        function storeSet(key, val) {
+          memStore[key] = val;
+          if (cloudStore) {
+            try { cloudStore.setItem(key, val, function () {}); } catch (e) {}
+          }
+        }
+
+        /* ---------- Daily streak ----------
+           Consecutive days the app was opened, counted in the viewer's own
+           timezone: same day = unchanged, yesterday = +1, older = reset to 1. */
+        function datePartsInTz(ms, tz) {
+          var parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit"
+          }).formatToParts(new Date(ms));
+          var y = 1970, m = 1, d = 1;
+          parts.forEach(function (p) {
+            if (p.type === "year") y = parseInt(p.value, 10);
+            if (p.type === "month") m = parseInt(p.value, 10);
+            if (p.type === "day") d = parseInt(p.value, 10);
+          });
+          return { y: y, m: m, d: d };
+        }
+        function dayKey(y, m, d) { return y + "-" + (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d; }
+
+        var streakPill = document.getElementById("streakPill");
+        function initStreak() {
+          var now = datePartsInTz(Date.now(), userTz);
+          var todayKey = dayKey(now.y, now.m, now.d);
+          var yUtc = new Date(Date.UTC(now.y, now.m - 1, now.d) - 86400000);
+          var yKey = dayKey(yUtc.getUTCFullYear(), yUtc.getUTCMonth() + 1, yUtc.getUTCDate());
+          storeGet("kz_streak_v1", function (raw) {
+            var count = 1;
+            if (raw) {
+              try {
+                var saved = JSON.parse(raw);
+                if (saved && saved.last === todayKey) count = saved.count || 1;
+                else if (saved && saved.last === yKey) count = (saved.count || 0) + 1;
+                else count = 1;
+              } catch (e) { count = 1; }
+            }
+            if (streakPill) {
+              streakPill.textContent = "Streak: Day " + count;
+              streakPill.classList.add("on");
+            }
+            storeSet("kz_streak_v1", JSON.stringify({ last: todayKey, count: count }));
+          });
+        }
+
+        /* ---------- Per-user prefs: followed assets + direction filter ----------
+           Prefs only change highlighting — the full 11-asset list always
+           stays visible. */
+        var prefs = { follow: [], dir: "both" };
+        var lastDir = {}; /* sym -> "LONG" | "SHORT" | "NONE" from the latest scan */
+        function savePrefs() {
+          storeSet("kz_prefs_v1", JSON.stringify(prefs));
+        }
+        function applyPrefs() {
+          document.querySelectorAll(".fchip").forEach(function (c) {
+            c.classList.toggle("on", c.getAttribute("data-dir") === prefs.dir);
+          });
+          Object.keys(rowLive).forEach(function (sym) {
+            var entry = rowLive[sym];
+            if (!entry.row) return;
+            entry.row.classList.toggle("followed", prefs.follow.indexOf(sym) >= 0);
+            var dir = lastDir[sym] || "NONE";
+            var dim = (prefs.dir === "long" && dir !== "LONG") ||
+                      (prefs.dir === "short" && dir !== "SHORT");
+            entry.row.classList.toggle("dim", dim);
+          });
+          renderVerdict();
+        }
+        function initPrefs() {
+          storeGet("kz_prefs_v1", function (raw) {
+            if (raw) {
+              try {
+                var p = JSON.parse(raw);
+                if (p) {
+                  if (Array.isArray(p.follow)) {
+                    prefs.follow = p.follow.filter(function (s) { return typeof s === "string"; });
+                  }
+                  if (p.dir === "long" || p.dir === "short" || p.dir === "both") prefs.dir = p.dir;
+                }
+              } catch (e) {}
+            }
+            applyPrefs();
+          });
+          document.querySelectorAll(".fchip").forEach(function (c) {
+            c.addEventListener("click", function () {
+              prefs.dir = c.getAttribute("data-dir") || "both";
+              hapticSelect();
+              savePrefs();
+              applyPrefs();
+            });
+          });
+        }
+
+        /* ---------- My Scoreboard: personal trade journal ----------
+           "I took it" on an alert logs the trade with the alert's own
+           prices prefilled — entry (ictEntry, else the alert price),
+           stop (the invalidation), target (the alert target, else the
+           computed 2R fallback — the same fallback the ledger uses for
+           target-less alerts). Entries live in CloudStorage under
+           kz_journal_v1, with the same in-memory session fallback as
+           the streak and prefs — never localStorage.
+           Outcomes are never invented: on every load and Refresh, each
+           OPEN entry is re-scored from the published alert ledger
+           (alert-ledger.json) using the ledger's own rules — target
+           touched first = WIN (+planned RR), stop touched first =
+           LOSS (-1R), both inside one candle = LOSS (the ledger scores
+           it that way), undecided 12h after the alert = EXPIRED. If
+           the ledger cannot be loaded, entries stay OPEN. */
+        var JOURNAL_KEY = "kz_journal_v1";
+        var DISCIPLINE_KEY = "kz_discipline_v1";
+        var LEDGER_URL = "https://kamalmosadegh.github.io/alert-ledger.json";
+        var JOURNAL_EXPIRY_MS = 12 * 60 * 60 * 1000;
+        var journal = [];
+        var discipline = { n: 0, lastScan: 0 };
+        var lastAlerts = [];
+        var lastScanData = null;
+        var zoneClock = { active: null, next: null, until: 0, left: 0 };
+        var openTakeForm = null;
+
+        function saveJournal() {
+          try { storeSet(JOURNAL_KEY, JSON.stringify(journal.slice(0, 50))); } catch (e) {}
+        }
+        function saveDiscipline() {
+          try { storeSet(DISCIPLINE_KEY, JSON.stringify(discipline)); } catch (e) {}
+        }
+
+        /* The assets a verdict / skip count speaks for: the ones the
+           user follows, or every covered asset while they follow none. */
+        function relevantAlerts(alerts) {
+          if (!alerts || !alerts.length) return [];
+          if (!prefs.follow.length) return alerts.slice();
+          return alerts.filter(function (a) { return a && prefs.follow.indexOf(a.asset) >= 0; });
+        }
+
+        /* ---------- Hero verdict: is there anything for ME right now? ---------- */
+        function renderVerdict() {
+          var box = document.getElementById("heroVerdict");
+          var txt = document.getElementById("heroVerdictText");
+          if (!box || !txt) return;
+          var msg, hot = false;
+          if (liveFailed) {
+            msg = "Live data unavailable — your verdict returns on Refresh";
+          } else {
+            var rel = relevantAlerts(lastAlerts);
+            if (rel.length) {
+              var a = rel[0];
+              var dir = (a.direction || "").toUpperCase();
+              var px = (a.ictEntry !== null && a.ictEntry !== undefined) ? a.ictEntry : a.lastPrice;
+              hot = true;
+              msg = "Setup for your assets: " + a.asset + (dir ? " " + dir : "") + " at " + fmtPrice(px) +
+                (rel.length > 1 ? " · +" + (rel.length - 1) + " more" : "");
+            } else if (!scanGeneratedMs) {
+              msg = "Checking your assets for a setup…";
+            } else if (zoneClock.active) {
+              msg = "No setup for your assets — " + zoneClock.active.name + " kill zone, " + fmtDur(zoneClock.left) + " left";
+            } else if (zoneClock.next) {
+              msg = "No setup for your assets — next zone in " + fmtDur(zoneClock.until);
+            } else {
+              msg = "No setup for your assets right now";
+            }
+          }
+          if (txt.textContent !== msg) txt.textContent = msg;
+          box.classList.toggle("hot", hot);
+        }
+
+        /* ---------- Journal rendering ---------- */
+        function renderJournal() {
+          var list = document.getElementById("journalList");
+          if (!list) return;
+          list.innerHTML = "";
+          if (!journal.length) {
+            var em = document.createElement("div");
+            em.className = "j-empty";
+            em.textContent = "Nothing logged yet — trades you take appear here with their outcome.";
+            list.appendChild(em);
+            return;
+          }
+          var show = journal.slice(0, 3);
+          show.forEach(function (je) {
+            var row = document.createElement("div");
+            row.className = "j-row";
+            var sym = document.createElement("span");
+            sym.className = "j-sym";
+            sym.textContent = je.asset;
+            var badge = document.createElement("span");
+            badge.className = "dir-badge" + (je.dir === "LONG" ? " long" : je.dir === "SHORT" ? " short" : "");
+            badge.textContent = je.dir || "—";
+            var meta = document.createElement("span");
+            meta.className = "j-meta mono";
+            meta.textContent = "E " + fmtPrice(je.entry) + " · S " + fmtPrice(je.stop) + " · T " + fmtPrice(je.target);
+            var st = document.createElement("span");
+            if (je.status === "WIN") {
+              st.className = "j-status win";
+              st.textContent = "WIN" + (je.outcomeR !== null && je.outcomeR !== undefined ? " " + fmtR(je.outcomeR) : "");
+            } else if (je.status === "LOSS") {
+              st.className = "j-status loss";
+              st.textContent = "LOSS -1R";
+            } else if (je.status === "EXPIRED") {
+              st.className = "j-status exp";
+              st.textContent = "EXPIRED";
+            } else {
+              st.className = "j-status open";
+              st.textContent = "OPEN";
+            }
+            row.appendChild(sym);
+            row.appendChild(badge);
+            row.appendChild(meta);
+            row.appendChild(st);
+            list.appendChild(row);
+          });
+          if (journal.length > show.length) {
+            var more = document.createElement("div");
+            more.className = "j-more";
+            var extra = journal.length - show.length;
+            more.textContent = "+ " + extra + " earlier " + (extra === 1 ? "trade" : "trades") + " in your record";
+            list.appendChild(more);
+          }
+        }
+
+        /* ---------- My stats strip (in the ZonePulse Scoreboard card) ---------- */
+        function renderMyStats() {
+          var el = document.getElementById("myStatsLine");
+          if (!el) return;
+          el.innerHTML = "";
+          el.appendChild(statTag("MINE", "mine"));
+          if (!journal.length) {
+            el.appendChild(document.createTextNode("No trades logged yet — tap “I took it” on an alert"));
+            return;
+          }
+          var decided = 0, wins = 0, totalR = 0, open = 0;
+          journal.forEach(function (je) {
+            if (je.status === "WIN") { decided++; wins++; totalR += (je.outcomeR || 0); }
+            else if (je.status === "LOSS") { decided++; totalR += (je.outcomeR !== null && je.outcomeR !== undefined ? je.outcomeR : -1); }
+            else if (je.status === "OPEN") open++;
+          });
+          var lead = document.createElement("span");
+          lead.className = "lead";
+          lead.textContent = "My record: " + journal.length + (journal.length === 1 ? " trade" : " trades");
+          el.appendChild(lead);
+          var rest;
+          if (decided > 0) rest = " · Win rate " + fmtPct(wins / decided * 100) + " (n=" + decided + ") · " + fmtR(totalR) + " total";
+          else rest = " · no decided trades yet";
+          if (open > 0) rest += " · " + open + " open";
+          el.appendChild(document.createTextNode(rest));
+        }
+
+        function renderSkip() {
+          var el = document.getElementById("skipCount");
+          if (el) el.textContent = discipline.n;
+        }
+
+        /* ---------- Discipline counter ----------
+           One count per distinct kill-zone scan the user actually saw
+           (deduped by the scan's generatedAt, so Refresh alone never
+           inflates it) when that scan held no setup for their assets. */
+        function maybeCountSkip() {
+          if (!scanGeneratedMs) return;
+          if (discipline.lastScan === scanGeneratedMs) return;
+          if (!zoneAtMs(scanGeneratedMs)) return;
+          discipline.lastScan = scanGeneratedMs;
+          if (!relevantAlerts(lastAlerts).length) discipline.n++;
+          saveDiscipline();
+          renderSkip();
+        }
+
+        /* ---------- Outcome tracking against the published ledger ---------- */
+        function evaluateJournal(ledger) {
+          if (!ledger) return; /* data missing — entries stay OPEN, never guessed */
+          var now = Date.now();
+          var changed = false;
+          journal.forEach(function (je) {
+            if (je.status !== "OPEN") return;
+            var alertMs = Date.parse(je.alertAt);
+            if (isNaN(alertMs)) return;
+            var best = null, bestDiff = Infinity;
+            ledger.forEach(function (le) {
+              if (!le || le.asset !== je.asset) return;
+              if ((le.direction || "").toUpperCase() !== je.dir) return;
+              var lt = Date.parse(le.alertedAt);
+              if (isNaN(lt)) return;
+              var d = Math.abs(lt - alertMs);
+              if (d < bestDiff) { bestDiff = d; best = le; }
+            });
+            if (best && bestDiff <= 10 * 60 * 1000 && best.status && best.status !== "OPEN") {
+              je.status = best.status;
+              if (best.status === "WIN") {
+                je.outcomeR = (je.rr !== null && je.rr !== undefined) ? je.rr
+                  : (typeof best.outcomeR === "number" ? best.outcomeR : null);
+              } else if (best.status === "LOSS") {
+                je.outcomeR = -1;
+              } else {
+                je.outcomeR = null;
+              }
+              changed = true;
+            } else if (now - alertMs >= JOURNAL_EXPIRY_MS) {
+              /* The ledger's own rule: undecided 12h after the alert. */
+              je.status = "EXPIRED";
+              je.outcomeR = null;
+              changed = true;
+            }
+          });
+          if (changed) saveJournal();
+          renderJournal();
+          renderMyStats();
+        }
+
+        function fetchLedger() {
+          fetch(LEDGER_URL + "?t=" + Date.now(), { cache: "no-store" })
+            .then(function (res) {
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              return res.json();
+            })
+            .then(function (d) { evaluateJournal(Array.isArray(d) ? d : null); })
+            .catch(function () { /* ledger unavailable — outcomes stay OPEN */ });
+        }
+
+        /* ---------- "I took it" inline entry ---------- */
+        function fmtInputVal(p) {
+          if (p === null || p === undefined || isNaN(p)) return "";
+          return Number(p).toFixed(Math.abs(p) >= 100 ? 2 : 5);
+        }
+        function plannedRR(entry, stop, target) {
+          if (entry === null || stop === null || target === null) return null;
+          var risk = Math.abs(entry - stop);
+          if (!risk) return null;
+          return Math.round((Math.abs(target - entry) / risk) * 100) / 100;
+        }
+        function alertTimeMs(a, fallbackMs) {
+          var t = a && a.fetchedAt ? Date.parse(a.fetchedAt) : NaN;
+          if (isNaN(t)) t = fallbackMs;
+          if (isNaN(t) || !t) t = Date.now();
+          return t;
+        }
+        function findJournalFor(a, fallbackMs) {
+          var t = alertTimeMs(a, fallbackMs);
+          var dir = (a.direction || "").toUpperCase();
+          for (var i = 0; i < journal.length; i++) {
+            var je = journal[i];
+            if (je.asset === a.asset && je.dir === dir &&
+                Math.abs(Date.parse(je.alertAt) - t) <= 10 * 60 * 1000) return je;
+          }
+          return null;
+        }
+        function closeTakeForm() {
+          if (openTakeForm) {
+            if (openTakeForm.parentNode) openTakeForm.parentNode.removeChild(openTakeForm);
+            openTakeForm = null;
+          }
+        }
+        function toggleTakeForm(row, a, fallbackMs) {
+          if (openTakeForm && openTakeForm._row === row) { closeTakeForm(); return; }
+          closeTakeForm();
+          var dir = (a.direction || "").toUpperCase();
+          var entry = (a.ictEntry !== null && a.ictEntry !== undefined) ? a.ictEntry : a.lastPrice;
+          var stop = (a.invalidation !== null && a.invalidation !== undefined) ? a.invalidation : null;
+          var target = (a.ictTarget !== null && a.ictTarget !== undefined) ? a.ictTarget : null;
+          var noteText = "Prefilled from the alert — edit freely before you log it.";
+          if (target === null && stop !== null && entry !== null && entry !== undefined && entry !== stop) {
+            var r = Math.abs(entry - stop);
+            target = dir === "SHORT" ? entry - 2 * r : entry + 2 * r;
+            noteText = "This alert has no target — prefilled with the 2R fallback. Edit freely.";
+          }
+          var form = document.createElement("div");
+          form.className = "take-form";
+          form._row = row;
+          var grid = document.createElement("div");
+          grid.className = "tf-grid";
+          function field(label, val) {
+            var wrap = document.createElement("div");
+            wrap.className = "tf-field";
+            var lab = document.createElement("label");
+            lab.textContent = label;
+            var inp = document.createElement("input");
+            inp.type = "number";
+            inp.inputMode = "decimal";
+            inp.step = "any";
+            inp.value = fmtInputVal(val);
+            inp.setAttribute("aria-label", label + " price");
+            wrap.appendChild(lab);
+            wrap.appendChild(inp);
+            grid.appendChild(wrap);
+            return inp;
+          }
+          var inEntry = field("Entry", entry);
+          var inStop = field("Stop", stop);
+          var inTarget = field("Target", target);
+          form.appendChild(grid);
+          var note = document.createElement("div");
+          note.className = "tf-note";
+          note.textContent = noteText;
+          form.appendChild(note);
+          var actions = document.createElement("div");
+          actions.className = "tf-actions";
+          var save = document.createElement("button");
+          save.type = "button";
+          save.className = "tf-save";
+          save.textContent = "Log this trade";
+          var cancel = document.createElement("button");
+          cancel.type = "button";
+          cancel.className = "tf-cancel";
+          cancel.textContent = "Cancel";
+          cancel.addEventListener("click", function () { closeTakeForm(); });
+          save.addEventListener("click", function () {
+            var e = parseFloat(inEntry.value);
+            if (isNaN(e) || e <= 0) {
+              note.textContent = "Enter a valid entry price first.";
+              note.classList.add("err");
+              return;
+            }
+            var s = inStop.value === "" ? null : parseFloat(inStop.value);
+            var tg = inTarget.value === "" ? null : parseFloat(inTarget.value);
+            if (s !== null && isNaN(s)) s = null;
+            if (tg !== null && isNaN(tg)) tg = null;
+            journal.unshift({
+              id: "j" + Date.now().toString(36),
+              asset: a.asset,
+              dir: dir,
+              entry: e,
+              stop: s,
+              target: tg,
+              rr: plannedRR(e, s, tg),
+              alertAt: new Date(alertTimeMs(a, fallbackMs)).toISOString(),
+              status: "OPEN",
+              outcomeR: null
+            });
+            if (journal.length > 50) journal.length = 50;
+            saveJournal();
+            closeTakeForm();
+            hapticSuccess();
+            renderJournal();
+            renderMyStats();
+            if (lastScanData) renderLive(lastScanData); /* flips the button to "Logged" */
+          });
+          actions.appendChild(save);
+          actions.appendChild(cancel);
+          form.appendChild(actions);
+          if (row.parentNode) row.parentNode.insertBefore(form, row.nextSibling);
+          openTakeForm = form;
+        }
+
+        /* ---------- Journal init (CloudStorage, in-memory fallback) ---------- */
+        function sanitizeEntry(e) {
+          if (!e || typeof e !== "object" || typeof e.asset !== "string") return null;
+          function num(v) { return (typeof v === "number" && isFinite(v)) ? v : null; }
+          var st = e.status;
+          if (st !== "OPEN" && st !== "WIN" && st !== "LOSS" && st !== "EXPIRED") st = "OPEN";
+          return {
+            id: typeof e.id === "string" ? e.id : "j" + Date.now().toString(36),
+            asset: e.asset,
+            dir: e.dir === "SHORT" ? "SHORT" : "LONG",
+            entry: num(e.entry),
+            stop: num(e.stop),
+            target: num(e.target),
+            rr: num(e.rr),
+            alertAt: typeof e.alertAt === "string" ? e.alertAt : new Date().toISOString(),
+            status: st,
+            outcomeR: num(e.outcomeR)
+          };
+        }
+        function initJournal() {
+          storeGet(JOURNAL_KEY, function (raw) {
+            if (raw) {
+              try {
+                var arr = JSON.parse(raw);
+                if (Array.isArray(arr)) {
+                  journal = arr.map(sanitizeEntry).filter(function (e) { return !!e; });
+                }
+              } catch (e) {}
+            }
+            renderJournal();
+            renderMyStats();
+          });
+        }
+        function initDiscipline() {
+          storeGet(DISCIPLINE_KEY, function (raw) {
+            if (raw) {
+              try {
+                var d = JSON.parse(raw);
+                if (d) {
+                  if (typeof d.n === "number" && isFinite(d.n)) discipline.n = d.n;
+                  if (typeof d.lastScan === "number" && isFinite(d.lastScan)) discipline.lastScan = d.lastScan;
+                }
+              } catch (e) {}
+            }
+            renderSkip();
+          });
+        }
+
+        /* ---------- Referral share card ----------
+           The personal link uses the Telegram user id from initDataUnsafe.
+           No id (page opened outside Telegram) -> no link is shown at all,
+           never an invented one. */
+        (function initReferral() {
+          var refText = document.getElementById("refText");
+          var refLinkEl = document.getElementById("refLink");
+          var copyBtn = document.getElementById("copyRefBtn");
+          var uid = null;
+          try {
+            if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) {
+              uid = tg.initDataUnsafe.user.id;
+            }
+          } catch (e) {}
+          if (!uid) {
+            if (refText) refText.textContent = "Open this app inside Telegram to get your personal link";
+            if (refLinkEl) refLinkEl.style.display = "none";
+            if (copyBtn) copyBtn.style.display = "none";
+            return;
+          }
+          var link = "https://t.me/Tradesignal7769bot?start=ref_" + uid;
+          var invite = "Join me on ZonePulse — kill-zone alerts for gold and 11 liquid assets, with a public track record:";
+          if (refLinkEl) refLinkEl.textContent = link;
+          if (copyBtn) {
+            copyBtn.addEventListener("click", function () {
+              var text = invite + "\n" + link;
+              function done() {
+                hapticSuccess();
+                copyBtn.textContent = "Copied";
+                copyBtn.classList.add("done");
+                setTimeout(function () {
+                  copyBtn.textContent = "Copy";
+                  copyBtn.classList.remove("done");
+                }, 1600);
+              }
+              function fallback() {
+                try {
+                  var ta = document.createElement("textarea");
+                  ta.value = text;
+                  ta.style.position = "fixed";
+                  ta.style.opacity = "0";
+                  document.body.appendChild(ta);
+                  ta.select();
+                  document.execCommand("copy");
+                  document.body.removeChild(ta);
+                } catch (e) {}
+                done();
+              }
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, fallback);
+              } else {
+                fallback();
+              }
+            });
+          }
+        })();
+
+        /* ---------- Personalized clock & kill zones ----------
+           Kill zones are anchored in UTC — the canonical ICT session windows:
+           Asia 00:00–03:00, London 07:00–10:00, New York 12:00–15:00 UTC.
+           Everything on screen — the clock, the zone windows, the 24h timeline,
+           the countdowns, the last-scan time — is converted into the timezone of
+           whoever is viewing the page, so each user sees the windows in their
+           own local time. The display timezone defaults to the device's own
+           timezone and can be overridden with the picker in the status card. */
+        var ZONES = [
+          { id: "asia",    name: "Asia",     start: 0,            end: 3 * 60 },
+          { id: "london",  name: "London",   start: 7 * 60,       end: 10 * 60 },
+          { id: "newyork", name: "New York", start: 12 * 60,      end: 15 * 60 }
+        ];
+
+        var AUTO_TZ = "UTC";
+        try {
+          var resolvedTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (resolvedTz) AUTO_TZ = resolvedTz;
+        } catch (e) {}
+        var userTz = AUTO_TZ;
+
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+        function fmtDur(mins) {
+          var h = Math.floor(mins / 60), m = mins % 60;
+          if (h > 0) return h + "h " + m + "m";
+          return m + " min";
+        }
+
+        var fmtCache = {};
+        function tzFormatter(tz) {
+          if (!fmtCache[tz]) {
+            fmtCache[tz] = new Intl.DateTimeFormat("en-GB", {
+              timeZone: tz, hour12: false,
+              hour: "2-digit", minute: "2-digit", second: "2-digit"
+            });
+          }
+          return fmtCache[tz];
+        }
+
+        function partsIn(tz) {
+          var parts = tzFormatter(tz).formatToParts(new Date());
+          var h = 0, m = 0, s = 0;
+          parts.forEach(function (p) {
+            if (p.type === "hour") h = parseInt(p.value, 10) % 24;
+            if (p.type === "minute") m = parseInt(p.value, 10);
+            if (p.type === "second") s = parseInt(p.value, 10);
+          });
+          return { h: h, m: m, s: s, total: h * 60 + m };
+        }
+
+        /* Offset of the display timezone vs UTC, in minutes (Tehran = +210) */
+        function tzOffsetMinutes() {
+          var diff = partsIn(userTz).total - partsIn("UTC").total;
+          if (diff > 720) diff -= 1440;
+          if (diff < -720) diff += 1440;
+          return diff;
+        }
+        var tzOffset = tzOffsetMinutes();
+
+        function utcToLocal(minUtc) {
+          var v = (minUtc + tzOffset) % 1440;
+          if (v < 0) v += 1440;
+          return v;
+        }
+        function fmtClock(mins) { return pad(Math.floor(mins / 60)) + ":" + pad(mins % 60); }
+        function fmtOffset(mins) {
+          var sign = mins < 0 ? "-" : "+";
+          var a = Math.abs(mins);
+          return "UTC" + sign + Math.floor(a / 60) + ":" + pad(a % 60);
+        }
+        function zoneById(id) {
+          for (var i = 0; i < ZONES.length; i++) if (ZONES[i].id === id) return ZONES[i];
+          return null;
+        }
+
+        /* generatedAt of the latest live scan (a UTC instant), set by
+           fetchLive() and re-rendered in the viewer's timezone by paintTz().
+           Stays null until the first successful fetch — no scan time is
+           ever shown before real data has loaded. */
+        var scanGeneratedMs = null;
+        var liveFailed = false;
+
+        function zoneAtMs(ms) {
+          var d = new Date(ms);
+          var total = d.getUTCHours() * 60 + d.getUTCMinutes();
+          for (var i = 0; i < ZONES.length; i++) {
+            if (total >= ZONES[i].start && total < ZONES[i].end) return ZONES[i];
+          }
+          return null;
+        }
+
+        function fmtScanStamp(ms) {
+          var d = new Date(ms);
+          var dateStr = new Intl.DateTimeFormat("en-GB", {
+            timeZone: userTz, weekday: "short", day: "numeric", month: "short", year: "numeric"
+          }).format(d);
+          var timeStr = new Intl.DateTimeFormat("en-GB", {
+            timeZone: userTz, hour: "2-digit", minute: "2-digit", hour12: false
+          }).format(d);
+          var z = zoneAtMs(ms);
+          return dateStr + " · " + timeStr + " your time · " + (z ? "in the " + z.name + " kill zone" : "outside kill zones");
+        }
+
+        function paintTz() {
+          var city = userTz.split("/").pop().replace(/_/g, " ");
+          var note = document.getElementById("tzNote");
+          if (note) {
+            note.textContent = "Your time · " + city + " · " + fmtOffset(tzOffset);
+            note.title = userTz;
+          }
+          document.querySelectorAll(".zone-seg").forEach(function (sg) {
+            var z = zoneById(sg.getAttribute("data-zone"));
+            if (!z) return;
+            var span = sg.querySelector(".zone-times");
+            if (span) span.textContent = fmtClock(utcToLocal(z.start)) + " – " + fmtClock(utcToLocal(z.end));
+          });
+          document.querySelectorAll(".day-seg").forEach(function (sg) {
+            var z = zoneById(sg.getAttribute("data-zone"));
+            if (!z) return;
+            var startLocal = utcToLocal(z.start);
+            var endLocal = Math.min(startLocal + (z.end - z.start), 1440);
+            sg.style.left = (startLocal / 1440 * 100).toFixed(2) + "%";
+            sg.style.width = ((endLocal - startLocal) / 1440 * 100).toFixed(2) + "%";
+          });
+          var scanNote = document.getElementById("scanNote");
+          if (scanNote) {
+            if (scanGeneratedMs) {
+              scanNote.textContent = fmtScanStamp(scanGeneratedMs);
+            } else if (liveFailed) {
+              scanNote.textContent = "Live data unavailable — try Refresh";
+            } else {
+              scanNote.textContent = "Loading live scan…";
+            }
+          }
+          var refreshStamp = document.getElementById("refreshStamp");
+          if (refreshStamp) {
+            if (scanGeneratedMs) {
+              var sd = new Date(scanGeneratedMs);
+              var sDate = new Intl.DateTimeFormat("en-GB", {
+                timeZone: userTz, weekday: "short", day: "numeric", month: "short"
+              }).format(sd);
+              var sTime = new Intl.DateTimeFormat("en-GB", {
+                timeZone: userTz, hour: "2-digit", minute: "2-digit", hour12: false
+              }).format(sd);
+              refreshStamp.textContent = " · " + sDate + ", " + sTime + " your time";
+            } else {
+              refreshStamp.textContent = "";
+            }
+          }
+        }
+
+        /* Timezone picker: "Auto" follows the device; any other choice pins
+           the display to that zone for this session. */
+        var TZ_CHOICES = ["UTC", "Asia/Tehran", "Asia/Dubai", "Asia/Kolkata", "Asia/Shanghai", "Asia/Tokyo", "Australia/Sydney", "Europe/London", "Europe/Berlin", "America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles"];
+        var tzSelect = document.getElementById("tzSelect");
+        if (tzSelect) {
+          TZ_CHOICES.forEach(function (tz) {
+            if (tz === AUTO_TZ) return;
+            var opt = document.createElement("option");
+            opt.value = tz;
+            opt.textContent = tz.replace(/_/g, " ");
+            tzSelect.appendChild(opt);
+          });
+          tzSelect.addEventListener("change", function () {
+            userTz = tzSelect.value || AUTO_TZ;
+            tzOffset = tzOffsetMinutes();
+            paintTz();
+            tickClock();
+          });
+        }
+        paintTz();
+
+        var scanAllBtn = document.getElementById("scanAllBtn");
+
+        function tickClock() {
+          var local = partsIn(userTz);  /* what the viewer sees on the clock */
+          var utc = partsIn("UTC");     /* kill-zone logic runs on UTC */
+          var t = { total: utc.total, s: utc.s };
+          document.getElementById("localClock").innerHTML =
+            pad(local.h) + ":" + pad(local.m) + '<span class="sec">:' + pad(local.s) + "</span>";
+
+          var stateEl = document.getElementById("zoneState");
+          var stateText = document.getElementById("zoneStateText");
+          var cdEl = document.getElementById("zoneCountdown");
+          var heroState = document.getElementById("heroState");
+          var heroDot = document.getElementById("heroDot");
+          var zoneDot = document.getElementById("zoneDot");
+          var fill = document.getElementById("zoneProgressFill");
+          var pctEl = document.getElementById("zoneProgressPct");
+          var labelEl = document.getElementById("zoneProgressLabel");
+          var segs = document.querySelectorAll(".zone-seg");
+          var daySegs = document.querySelectorAll(".day-seg");
+          segs.forEach(function (sg) { sg.classList.remove("active"); });
+          daySegs.forEach(function (sg) { sg.classList.remove("active"); });
+
+          /* "Now" marker on the 24h timeline */
+          var dayPct = ((local.total + local.s / 60) / 1440) * 100;
+          document.getElementById("nowMarker").style.left = dayPct.toFixed(2) + "%";
+
+          var active = null, next = null;
+          for (var i = 0; i < ZONES.length; i++) {
+            if (t.total >= ZONES[i].start && t.total < ZONES[i].end) { active = ZONES[i]; break; }
+          }
+          if (!active) {
+            for (var j = 0; j < ZONES.length; j++) {
+              if (ZONES[j].start > t.total) { next = ZONES[j]; break; }
+            }
+            if (!next) next = ZONES[0]; // tomorrow's Asia zone
+          }
+
+          if (active) {
+            stateText.textContent = "Inside the " + active.name + " kill zone";
+            stateEl.classList.add("active");
+            zoneDot.className = "live-dot on";
+            heroDot.className = "live-dot on";
+            heroState.textContent = "In the " + active.name + " kill zone — scan time";
+            cdEl.textContent = fmtDur(active.end - t.total) + " left in this kill zone";
+            segs.forEach(function (sg) {
+              if (sg.getAttribute("data-zone") === active.id) sg.classList.add("active");
+            });
+            daySegs.forEach(function (sg) {
+              if (sg.getAttribute("data-zone") === active.id) sg.classList.add("active");
+            });
+            var pct = Math.round(((t.total - active.start) / (active.end - active.start)) * 100);
+            fill.style.width = pct + "%";
+            fill.classList.add("active");
+            pctEl.textContent = pct + "%";
+            labelEl.textContent = active.name + " kill-zone progress";
+            scanAllBtn.classList.add("hot");
+          } else {
+            stateText.textContent = "Outside kill zones";
+            stateEl.classList.remove("active");
+            zoneDot.className = "live-dot wait";
+            heroDot.className = "live-dot wait";
+            heroState.textContent = "Outside kill zones — next: " + next.name;
+            var until = next.start - t.total;
+            if (until < 0) until += 24 * 60;
+            cdEl.textContent = "Next kill zone: " + next.name + " — starts in " + fmtDur(until);
+            /* Progress of the wait until the next kill zone */
+            var prevEnd = -540; // yesterday's New York end: 15:00 UTC minus 24h
+            for (var k = 0; k < ZONES.length; k++) {
+              if (ZONES[k].end <= t.total && ZONES[k].end > prevEnd) prevEnd = ZONES[k].end;
+            }
+            var nextStartAdj = next.start > t.total ? next.start : next.start + 24 * 60;
+            var waitPct = Math.round(((t.total - prevEnd) / (nextStartAdj - prevEnd)) * 100);
+            if (waitPct < 0) waitPct = 0; if (waitPct > 100) waitPct = 100;
+            fill.style.width = waitPct + "%";
+            fill.classList.remove("active");
+            pctEl.textContent = waitPct + "%";
+            labelEl.textContent = "Path to the " + next.name + " kill zone";
+            scanAllBtn.classList.remove("hot");
+          }
+
+          /* Feed the hero verdict: zone state + countdown, refreshed
+             every second alongside the clock. */
+          zoneClock.active = active;
+          zoneClock.next = next;
+          zoneClock.left = active ? (active.end - t.total) : 0;
+          zoneClock.until = 0;
+          if (!active && next) {
+            var zu = next.start - t.total;
+            if (zu < 0) zu += 24 * 60;
+            zoneClock.until = zu;
+          }
+          renderVerdict();
+        }
+        tickClock();
+        setInterval(tickClock, 1000);
+
+        /* ---------- Track record stats ----------
+           Both files are public JSON on GitHub Pages, fetched fresh (with a
+           cache-busting query) on every load and every Refresh. Every number
+           on the card is computed from those files — nothing is hardcoded.
+           If a fetch or parse fails, that line says "Stats unavailable":
+           never a zero, never a guess. The live ledger and the backtest are
+           always labeled and kept separate. */
+        var STATS_LIVE_URL = "https://kamalmosadegh.github.io/alert-stats.json";
+        var STATS_BT_URL = "https://kamalmosadegh.github.io/scan-backtest/summary.json";
+        var liveStatsLine = document.getElementById("liveStatsLine");
+        var btStatsLine = document.getElementById("btStatsLine");
+        var btCaveat = document.getElementById("btCaveat");
+        var statsFetching = false;
+
+        function pickNum(o, keys) {
+          if (!o) return null;
+          for (var i = 0; i < keys.length; i++) {
+            var v = o[keys[i]];
+            if (typeof v === "number" && isFinite(v)) return v;
+            if (typeof v === "string" && v.trim() !== "" && !isNaN(+v)) return +v;
+          }
+          return null;
+        }
+        function pickStr(o, keys) {
+          if (!o) return null;
+          for (var i = 0; i < keys.length; i++) {
+            var v = o[keys[i]];
+            if (typeof v === "string" && v.trim() !== "") return v;
+          }
+          return null;
+        }
+        function fmtPct(x) { return (Math.round(x * 10) / 10) + "%"; }
+        function fmtR(x) { return (x > 0 ? "+" : "") + x.toFixed(2) + "R"; }
+        function fmtDayShort(iso) {
+          var ms = Date.parse(iso);
+          if (isNaN(ms)) return iso;
+          return new Intl.DateTimeFormat("en-GB", {
+            timeZone: "UTC", day: "numeric", month: "short", year: "numeric"
+          }).format(new Date(ms));
+        }
+        function statTag(text, cls) {
+          var s = document.createElement("span");
+          s.className = "stat-tag" + (cls ? " " + cls : "");
+          s.textContent = text;
+          return s;
+        }
+
+        function renderLiveStats(d) {
+          liveStatsLine.innerHTML = "";
+          liveStatsLine.appendChild(statTag("LIVE", "live"));
+          var total = pickNum(d, ["total", "totalAlerts", "alerts", "count"]);
+          var decided = pickNum(d, ["decided", "decidedAlerts", "resolved"]);
+          var wins = pickNum(d, ["wins"]);
+          var losses = pickNum(d, ["losses"]);
+          if (decided === null) {
+            liveStatsLine.appendChild(document.createTextNode("Stats unavailable"));
+            return;
+          }
+          var maturity = pickStr(d, ["maturity"]);
+          var tooEarly = (maturity && maturity.toLowerCase().indexOf("early") >= 0) || decided < 20;
+          var lead = document.createElement("span");
+          lead.className = "lead";
+          var rest = "";
+          if (tooEarly) {
+            /* Rule: while decided alerts are few, lead with the honest
+               too-early line using the live decided count — no win rate. */
+            lead.textContent = "Too early to judge — " + decided + " decided alerts so far";
+            if (total !== null) rest += " · " + total + " alerts tracked";
+            if (wins !== null && losses !== null) rest += " · " + wins + "W / " + losses + "L";
+          } else {
+            lead.textContent = "Live alert record";
+            var wr = pickNum(d, ["winRate", "win_rate", "winRatePct"]);
+            if (wr !== null && wr <= 1) wr = wr * 100;
+            if (wr === null && wins !== null && decided > 0) wr = wins / decided * 100;
+            if (wr !== null) rest += " · Win rate " + fmtPct(wr) + " (n=" + decided + ")";
+            if (wins !== null && losses !== null) rest += " · " + wins + "W / " + losses + "L";
+            if (total !== null) rest += " · " + total + " alerts tracked";
+          }
+          liveStatsLine.appendChild(lead);
+          if (rest) liveStatsLine.appendChild(document.createTextNode(rest));
+        }
+
+        function renderBacktest(d) {
+          btStatsLine.innerHTML = "";
+          btCaveat.textContent = "";
+          btStatsLine.appendChild(statTag("BACKTEST", ""));
+          var asset = pickStr(d, ["asset", "symbol", "pair"]) || "XAU/USD";
+          var n = pickNum(d, ["alerts", "totalAlerts", "n", "total", "signals"]);
+          var decided = pickNum(d, ["decided", "decidedAlerts", "resolved"]);
+          var wins = pickNum(d, ["wins"]);
+          var losses = pickNum(d, ["losses"]);
+          if (decided === null || wins === null) {
+            btStatsLine.appendChild(document.createTextNode("Stats unavailable"));
+            return;
+          }
+          var text = asset + " only, not live results";
+          var wStart = null, wEnd = null;
+          if (d.window && typeof d.window === "object") {
+            wStart = d.window.start || d.window.from || null;
+            wEnd = d.window.end || d.window.to || null;
+          } else if (typeof d.window === "string") {
+            text += " · " + d.window;
+          }
+          if (!wStart) wStart = pickStr(d, ["start", "from", "startDate", "windowStart"]);
+          if (!wEnd) wEnd = pickStr(d, ["end", "to", "endDate", "windowEnd"]);
+          if (wStart && wEnd) text += " · " + fmtDayShort(wStart) + " – " + fmtDayShort(wEnd);
+          if (n !== null) text += " · " + n + " alerts";
+          text += " · " + decided + " decided";
+          if (losses !== null) text += " · " + wins + "W / " + losses + "L";
+          var wr = pickNum(d, ["winRate", "win_rate", "winRatePct"]);
+          if (wr !== null && wr <= 1) wr = wr * 100;
+          if (wr === null && decided > 0) wr = wins / decided * 100;
+          if (wr !== null) text += " · Win rate " + fmtPct(wr) + " (n=" + decided + ")";
+          var pf = pickNum(d, ["profitFactor", "profit_factor", "pf"]);
+          if (pf !== null) text += " · PF " + pf.toFixed(2);
+          var netR = pickNum(d, ["netR", "totalR", "net_r", "r", "netReturnR"]);
+          if (netR !== null) text += " · " + fmtR(netR);
+          btStatsLine.appendChild(document.createTextNode(text));
+
+          /* Honest caveat, computed from the file: if one trade accounts
+             for the bulk of the net R, the card says so in plain words. */
+          var largest = pickNum(d, ["largestWinR", "maxWinR", "bestTradeR", "biggestWinR", "largestWin", "topTradeR"]);
+          var noteStr = pickStr(d, ["caveat", "note", "honestNote"]);
+          if (largest !== null && netR !== null && largest > 0) {
+            btCaveat.textContent = "Caveat: the " + fmtR(netR) + " total rests on one " + fmtR(largest) +
+              " trade — without it, the backtest nets " + fmtR(netR - largest) + ".";
+          } else if (noteStr) {
+            btCaveat.textContent = noteStr;
+          }
+        }
+
+        function fetchStats() {
+          if (statsFetching) return;
+          statsFetching = true;
+          var pending = 2;
+          function fin() { if (--pending <= 0) statsFetching = false; }
+          fetch(STATS_LIVE_URL + "?t=" + Date.now(), { cache: "no-store" })
+            .then(function (res) {
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              return res.json();
+            })
+            .then(function (d) {
+              try { renderLiveStats(d); }
+              catch (e) { liveStatsLine.textContent = "Stats unavailable"; }
+            })
+            .catch(function () { liveStatsLine.textContent = "Stats unavailable"; })
+            .then(fin, fin);
+          fetch(STATS_BT_URL + "?t=" + Date.now(), { cache: "no-store" })
+            .then(function (res) {
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              return res.json();
+            })
+            .then(function (d) {
+              try { renderBacktest(d); }
+              catch (e) { btStatsLine.textContent = "Stats unavailable"; btCaveat.textContent = ""; }
+            })
+            .catch(function () { btStatsLine.textContent = "Stats unavailable"; btCaveat.textContent = ""; })
+            .then(fin, fin);
+        }
+
+        /* ---------- Live shared scan ----------
+           The mini app reads ONE shared scan, published as JSON at LIVE_URL.
+           Refresh only re-reads that file — always with a cache-busting
+           query parameter, so a CDN-cached copy is never shown as live —
+           and it never starts a new scan and never sends a scan request to
+           the bot. If the fetch fails, all live values are cleared and the
+           page says so plainly instead of passing old data off as live. */
+        var LIVE_URL = "https://kamalmosadegh.github.io/latest-scan.json";
+        var scanMsg = document.getElementById("scanMsg");
+        var scanBtnLabel = document.getElementById("scanBtnLabel");
+        var liveState = document.getElementById("liveState");
+        var alertsList = document.getElementById("alertsList");
+        var liveNote = document.getElementById("liveNote");
+        var fetching = false;
+        var msgTimer = null;
+
+        function showMsg(kind, text) {
+          scanMsg.className = "scan-msg";
+          void scanMsg.offsetWidth; // restart the message entrance animation
+          scanMsg.className = "scan-msg show " + kind;
+          scanMsg.textContent = text;
+          if (msgTimer) clearTimeout(msgTimer);
+          msgTimer = setTimeout(function () { scanMsg.className = "scan-msg"; }, 3600);
+        }
+
+        function fmtPrice(p) {
+          if (p === null || p === undefined || isNaN(p)) return "—";
+          var dp = p >= 100 ? 2 : 5;
+          return p.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+        }
+        function fmtConf(c) {
+          if (c === null || c === undefined || isNaN(c)) return "—";
+          return Math.round(c * 100) + "%";
+        }
+
+        function setFetching(on) {
+          fetching = on;
+          scanAllBtn.classList.toggle("refreshing", on);
+          scanAllBtn.disabled = on;
+          scanBtnLabel.textContent = on ? "Refreshing…" : "Refresh";
+          document.querySelectorAll(".mini-scan").forEach(function (b) {
+            b.classList.toggle("refreshing", on);
+            b.disabled = on;
+          });
+        }
+
+        function clearLive() {
+          scanGeneratedMs = null;
+          Object.keys(rowLive).forEach(function (sym) {
+            var r = rowLive[sym];
+            lastDir[sym] = "NONE";
+            r.badge.textContent = "—";
+            r.badge.className = "dir-badge";
+            r.l1.textContent = "Live data unavailable";
+            r.l2.textContent = "";
+          });
+          applyPrefs();
+          alertsList.innerHTML = "";
+          liveState.className = "live-state err";
+          liveState.textContent = "Live data unavailable — try Refresh";
+          liveNote.textContent = "The latest shared scan could not be loaded, so nothing on this page is live right now — tap Refresh to try again.";
+          lastAlerts = [];
+          lastScanData = null;
+          renderVerdict();
+          paintTz();
+        }
+
+        function renderLive(data) {
+          var assets = data.assets || [];
+          var bySym = {};
+          assets.forEach(function (a) { if (a && a.asset) bySym[a.asset] = a; });
+
+          Object.keys(rowLive).forEach(function (sym) {
+            var r = rowLive[sym];
+            var a = bySym[sym];
+            if (!a) {
+              lastDir[sym] = "NONE";
+              r.badge.textContent = "—";
+              r.badge.className = "dir-badge";
+              r.l1.textContent = "Not in the latest scan";
+              r.l2.textContent = "";
+              return;
+            }
+            var dir = (a.direction || "NONE").toUpperCase();
+            lastDir[sym] = (dir === "LONG" || dir === "SHORT") ? dir : "NONE";
+            r.badge.textContent = dir === "NONE" ? "—" : dir;
+            r.badge.className = "dir-badge" + (dir === "LONG" ? " long" : dir === "SHORT" ? " short" : "");
+            if (a.error) {
+              r.l1.textContent = "Data error in latest scan";
+            } else {
+              r.l1.textContent = (a.regime || "—") + " · " + fmtConf(a.confidence) + " conf" + (a.stale ? " · stale" : "");
+            }
+            r.l2.innerHTML = "";
+            var priceB = document.createElement("b");
+            priceB.textContent = fmtPrice(a.lastPrice);
+            r.l2.appendChild(priceB);
+            r.l2.appendChild(document.createTextNode(" · Inv " + fmtPrice(a.invalidation)));
+          });
+
+          alertsList.innerHTML = "";
+          var alerts = data.alerts || [];
+          lastAlerts = alerts;
+          lastScanData = data;
+          openTakeForm = null;
+          var scanMs = data.generatedAt ? Date.parse(data.generatedAt) : NaN;
+          if (alerts.length) {
+            liveState.className = "live-state";
+            liveState.textContent = alerts.length + (alerts.length === 1 ? " valid setup" : " valid setups") + " in the latest scan:";
+            alerts.forEach(function (a) {
+              var row = document.createElement("div");
+              row.className = "alert-row";
+              var dot = document.createElement("span");
+              dot.className = "dot g";
+              var name = document.createElement("b");
+              name.textContent = a.asset;
+              var dir = (a.direction || "").toUpperCase();
+              var badge = document.createElement("span");
+              badge.className = "dir-badge" + (dir === "LONG" ? " long" : dir === "SHORT" ? " short" : "");
+              badge.textContent = dir || "—";
+              var meta = document.createElement("span");
+              meta.className = "a-meta";
+              meta.textContent = (a.regime || "—") + " · " + fmtConf(a.confidence) + " · " + fmtPrice(a.lastPrice) + " · Inv " + fmtPrice(a.invalidation);
+              row.appendChild(dot);
+              row.appendChild(name);
+              row.appendChild(badge);
+              row.appendChild(meta);
+              var taken = findJournalFor(a, scanMs);
+              var takeBtn = document.createElement("button");
+              takeBtn.type = "button";
+              takeBtn.className = "take-btn" + (taken ? " logged" : "");
+              takeBtn.textContent = taken ? "Logged ✓" : "I took it";
+              if (taken) {
+                takeBtn.disabled = true;
+              } else {
+                takeBtn.addEventListener("click", function () { toggleTakeForm(row, a, scanMs); });
+              }
+              row.appendChild(takeBtn);
+              alertsList.appendChild(row);
+            });
+          } else {
+            liveState.className = "live-state ok";
+            liveState.textContent = "No valid setups in the latest scan — the scanner stays silent until a setup is valid.";
+          }
+
+          var staleCount = 0, validCount = 0;
+          assets.forEach(function (a) {
+            if (a.stale) staleCount++;
+            if (a.valid) validCount++;
+          });
+          liveNote.textContent = assets.length + " assets in the shared scan · " + validCount + " valid · " + staleCount + " stale · Snapshot every 30 min inside kill zones — not a live tick stream.";
+
+          var parsed = data.generatedAt ? Date.parse(data.generatedAt) : NaN;
+          scanGeneratedMs = isNaN(parsed) ? null : parsed;
+          liveFailed = false;
+          paintTz();
+          applyPrefs();
+          maybeCountSkip();
+          renderVerdict();
+        }
+
+        function fetchLive(manual) {
+          if (fetching) return;
+          if (manual) haptic();
+          fetchStats();
+          fetchLedger();
+          setFetching(true);
+          fetch(LIVE_URL + "?t=" + Date.now(), { cache: "no-store" })
+            .then(function (res) {
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              return res.json();
+            })
+            .then(function (data) {
+              if (!data || !Array.isArray(data.assets)) throw new Error("Bad scan data");
+              renderLive(data);
+              setFetching(false);
+              if (manual) {
+                showMsg("ok", "Showing the latest shared scan" + (scanGeneratedMs
+                  ? " from " + new Intl.DateTimeFormat("en-GB", { timeZone: userTz, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(scanGeneratedMs)) + " your time."
+                  : "."));
+              }
+            })
+            .catch(function () {
+              setFetching(false);
+              liveFailed = true;
+              clearLive();
+              showMsg("warn", "Live data unavailable — try Refresh again in a moment.");
+            });
+        }
+
+        scanAllBtn.addEventListener("click", function () { fetchLive(true); });
+
+        if (inTelegram && tg.MainButton) {
+          try {
+            tg.MainButton.setText("Refresh");
+            tg.MainButton.show();
+            tg.MainButton.onClick(function () { fetchLive(true); });
+          } catch (e) {}
+        }
+
+        /* ---------- Asset list ---------- */
+        var ICONS = {
+          coins: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>',
+          fx: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>',
+          chart: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-9"/></svg>',
+          btc: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h5.5a3.5 3.5 0 0 1 0 7H9zM9 11h6.5a3.5 3.5 0 0 1 0 7H9z"/><path d="M9 4v14M12 3v2M12 17v2M15 3v2M15 17v2"/></svg>',
+          drop: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>'
+        };
+
+        var ASSETS = [
+          { sym: "XAU/USD", name: "Gold", proxy: null, icon: "coins", tone: "gold" },
+          { sym: "EUR/USD", name: "Euro / Dollar", proxy: null, icon: "fx", tone: "" },
+          { sym: "GBP/USD", name: "Pound / Dollar", proxy: null, icon: "fx", tone: "" },
+          { sym: "USD/JPY", name: "Dollar / Yen", proxy: null, icon: "fx", tone: "" },
+          { sym: "AUD/USD", name: "Aussie / Dollar", proxy: null, icon: "fx", tone: "" },
+          { sym: "USD/CAD", name: "Dollar / Canadian Dollar", proxy: null, icon: "fx", tone: "" },
+          { sym: "US30", name: "Dow Jones", proxy: "DIA", icon: "chart", tone: "" },
+          { sym: "US100", name: "Nasdaq 100", proxy: "QQQ", icon: "chart", tone: "" },
+          { sym: "US500", name: "S&P 500", proxy: "SPY", icon: "chart", tone: "" },
+          { sym: "BTC/USD", name: "Bitcoin", proxy: null, icon: "btc", tone: "green" },
+          { sym: "WTI", name: "Crude Oil", proxy: "USO", icon: "drop", tone: "" }
+        ];
+
+        var list = document.getElementById("assetList");
+        var rowLive = {};
+
+        ASSETS.forEach(function (a, idx) {
+          var row = document.createElement("div");
+          row.className = "asset-row";
+          row.style.setProperty("--i", Math.min(idx, 5));
+
+          var ic = document.createElement("span");
+          ic.className = "asset-ic" + (a.tone ? " " + a.tone : "");
+          ic.innerHTML = ICONS[a.icon];
+          ic.setAttribute("aria-hidden", "true");
+          row.appendChild(ic);
+
+          var main = document.createElement("div");
+          main.className = "asset-main";
+          var top = document.createElement("div");
+          top.className = "asset-top";
+          var star = document.createElement("span");
+          star.className = "follow-star";
+          star.setAttribute("aria-hidden", "true");
+          star.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
+          var sym = document.createElement("span");
+          sym.className = "asset-sym";
+          sym.textContent = a.sym;
+          var badge = document.createElement("span");
+          badge.className = "dir-badge";
+          badge.textContent = "—";
+          var nm = document.createElement("span");
+          nm.className = "asset-name";
+          nm.textContent = a.proxy ? a.name + " · " + a.proxy : a.name;
+          top.appendChild(star);
+          top.appendChild(sym);
+          top.appendChild(badge);
+          top.appendChild(nm);
+          main.appendChild(top);
+          var l1 = document.createElement("div");
+          l1.className = "asset-live";
+          l1.textContent = "Loading live data…";
+          var l2 = document.createElement("div");
+          l2.className = "asset-live";
+          main.appendChild(l1);
+          main.appendChild(l2);
+          row.appendChild(main);
+          rowLive[a.sym] = { badge: badge, l1: l1, l2: l2, row: row };
+
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mini-scan";
+          btn.textContent = "Refresh";
+          btn.setAttribute("aria-label", "Refresh — shows the latest shared scan (" + a.sym + ")");
+          btn.addEventListener("click", function (ev) {
+            if (ev && ev.stopPropagation) ev.stopPropagation();
+            fetchLive(true);
+          });
+          row.appendChild(btn);
+
+          /* Tap the asset itself to follow / unfollow it (per-user pref) */
+          row.setAttribute("role", "button");
+          row.setAttribute("aria-label", "Follow or unfollow " + a.sym);
+          row.addEventListener("click", function () {
+            var i = prefs.follow.indexOf(a.sym);
+            if (i >= 0) prefs.follow.splice(i, 1);
+            else prefs.follow.push(a.sym);
+            hapticSelect();
+            savePrefs();
+            applyPrefs();
+          });
+
+          list.appendChild(row);
+        });
+
+        /* Per-user state: streak + prefs (CloudStorage, in-memory fallback) */
+        initStreak();
+        initPrefs();
+        initJournal();
+        initDiscipline();
+
+        /* First live load — fetch the latest shared scan as soon as the
+           page opens; every Refresh button just repeats this same fetch. */
+        fetchLive(false);
+      })();
+    </script>
+  </body>
+</html>
