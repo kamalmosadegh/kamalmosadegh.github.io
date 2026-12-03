@@ -1,65 +1,145 @@
 {
   "source": "backtest — not live results",
   "window": "2026-06-01 00:00:00 .. 2026-12-02 23:59:59 Asia/Tehran",
-  "n": 59,
-  "decided": 22,
-  "wins": 7,
-  "losses": 15,
-  "expired": 37,
-  "winRatePct": 31.8,
-  "avgR": 0.32,
-  "totalR": 7.1,
-  "profitFactor": 1.47,
+  "n": 313,
+  "decided": 135,
+  "wins": 37,
+  "losses": 98,
+  "expired": 178,
+  "winRatePct": 27.4,
+  "avgR": -0.04,
+  "totalR": -4.96,
+  "profitFactor": 0.95,
   "perAsset": {
     "XAU/USD": {
-      "n": 59,
-      "decided": 22,
-      "wins": 7,
-      "losses": 15,
-      "winRatePct": 31.8,
-      "avgR": 0.32
+      "n": 62,
+      "decided": 25,
+      "wins": 9,
+      "losses": 16,
+      "winRatePct": 36,
+      "avgR": 1.07
+    },
+    "EUR/USD": {
+      "n": 2,
+      "decided": 2,
+      "wins": 2,
+      "losses": 0,
+      "winRatePct": 100,
+      "avgR": 2.89
+    },
+    "GBP/USD": {
+      "n": 0,
+      "decided": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRatePct": null,
+      "avgR": null
+    },
+    "USD/JPY": {
+      "n": 3,
+      "decided": 1,
+      "wins": 1,
+      "losses": 0,
+      "winRatePct": 100,
+      "avgR": 0.44
+    },
+    "AUD/USD": {
+      "n": 0,
+      "decided": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRatePct": null,
+      "avgR": null
+    },
+    "USD/CAD": {
+      "n": 0,
+      "decided": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRatePct": null,
+      "avgR": null
+    },
+    "US30": {
+      "n": 20,
+      "decided": 7,
+      "wins": 0,
+      "losses": 7,
+      "winRatePct": 0,
+      "avgR": -1
+    },
+    "US100": {
+      "n": 34,
+      "decided": 13,
+      "wins": 4,
+      "losses": 9,
+      "winRatePct": 30.8,
+      "avgR": -0.08
+    },
+    "US500": {
+      "n": 17,
+      "decided": 4,
+      "wins": 1,
+      "losses": 3,
+      "winRatePct": 25,
+      "avgR": -0.25
+    },
+    "BTC/USD": {
+      "n": 121,
+      "decided": 65,
+      "wins": 14,
+      "losses": 51,
+      "winRatePct": 21.5,
+      "avgR": -0.45
+    },
+    "WTI": {
+      "n": 54,
+      "decided": 18,
+      "wins": 6,
+      "losses": 12,
+      "winRatePct": 33.3,
+      "avgR": 0
     }
   },
   "perModel": {
     "LEGACY_FALLBACK": {
-      "n": 49,
-      "decided": 12,
-      "wins": 3,
-      "losses": 9,
-      "winRatePct": 25,
-      "avgR": -0.25
+      "n": 266,
+      "decided": 90,
+      "wins": 21,
+      "losses": 69,
+      "winRatePct": 23.3,
+      "avgR": -0.3
     },
     "TURTLE_SOUP": {
-      "n": 2,
-      "decided": 2,
-      "wins": 1,
-      "losses": 1,
-      "winRatePct": 50,
-      "avgR": 6.59
+      "n": 9,
+      "decided": 8,
+      "wins": 2,
+      "losses": 6,
+      "winRatePct": 25,
+      "avgR": 1.44
     },
     "SILVER_BULLET": {
-      "n": 2,
-      "decided": 2,
-      "wins": 1,
-      "losses": 1,
-      "winRatePct": 50,
-      "avgR": 0.15
+      "n": 6,
+      "decided": 6,
+      "wins": 2,
+      "losses": 4,
+      "winRatePct": 33.3,
+      "avgR": -0.32
     },
     "ICT_2022_NY": {
-      "n": 5,
-      "decided": 5,
-      "wins": 2,
-      "losses": 3,
-      "winRatePct": 40,
-      "avgR": -0.48
+      "n": 25,
+      "decided": 24,
+      "wins": 9,
+      "losses": 15,
+      "winRatePct": 37.5,
+      "avgR": -0.4
     },
     "ICT_2022_LONDON": {
-      "n": 1,
-      "decided": 1,
-      "wins": 0,
-      "losses": 1,
-      "winRatePct": 0,
-      "avgR": -1
+      "n": 7,
+      "decided": 7,
+      "wins": 3,
+      "losses": 4,
+      "winRatePct": 42.9,
+      "avgR": 3.15
     }
   }
 }
