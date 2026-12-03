@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T12:08:57.160Z",
+  "generatedAt": "2026-12-03T12:42:31.119Z",
   "sources": "live ledger — every entry was scored from live Twelve Data 15min candles fetched after the alert fired; no backtest data",
   "scoringRules": "Live ledger only — no backtest data. Target touched first = WIN (+plannedRR); stop touched first = LOSS (-1R); both stop and target touched inside one single candle = LOSS (conservative, intra-candle order unknown); undecided 12h after the alert = EXPIRED (excluded from win rate, counted separately). Fallback alerts (ICT could not score) use a computed 2R target; ICT alerts without a target use the 2022-model minimum 3R. Alerts with no stop get no target and can never score a WIN — they expire.",
   "total": 0,
