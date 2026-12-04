@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "id": "alert-WTI-SHORT-2026-12-04T14-40-03-294Z",
+    "asset": "WTI",
+    "twelveSymbol": "USO",
+    "proxyFor": "WTI oil",
+    "direction": "SHORT",
+    "model": null,
+    "pdArray": null,
+    "entry": 137.15,
+    "stop": 143.295,
+    "target": 124.86000000000004,
+    "targetSource": "fallback-2r",
+    "plannedRR": 2,
+    "alertedAt": "2026-12-04T14:40:03.294Z",
+    "killZone": "New York",
+    "status": "OPEN",
+    "outcomeR": null,
+    "exitAt": null,
+    "exitPrice": null,
+    "decidedAt": null,
+    "source": "live-scan",
+    "note": null
+  }
+]
