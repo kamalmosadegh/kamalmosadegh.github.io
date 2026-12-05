@@ -14,11 +14,11 @@
     "plannedRR": 2,
     "alertedAt": "2026-12-04T14:40:03.294Z",
     "killZone": "New York",
-    "status": "OPEN",
+    "status": "EXPIRED",
     "outcomeR": null,
-    "exitAt": null,
+    "exitAt": "2026-12-05T02:40:03.294Z",
     "exitPrice": null,
-    "decidedAt": null,
+    "decidedAt": "2026-12-05T02:40:03.294Z",
     "source": "live-scan",
     "note": null
   }
