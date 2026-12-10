@@ -15,6 +15,11 @@ I am an Independent Software Engineer focused on AI automation, document intelli
 
 ## Selected Projects
 
+### pdf-slice — PDF Extraction, Zero Silent Failures
+*Developer tooling · Python*
+A PDF-to-markdown extractor engineered so it can never silently return wrong content: cache keyed by full URL + SHA-256 content hash, automatic OCR fallback, per-page provenance metadata and RAG-ready chunks. Ships with an MCP server for AI coding agents.
+[Source](https://github.com/kamalmosadegh/pdf-slice)
+
 ### TokenSlim — LLM Token Reduction, Verifiably
 *Developer tooling · Python*
 A zero-dependency library + CLI that cuts LLM agent token costs — audit, truncate, compact, cache, budget — where every claimed saving ships with a runnable fact-recall check. On a realistic transcript: **72.5% fewer tokens (2,150 → 592, measured)**; head-to-head vs Headroom on identical inputs: **55/55 facts kept** (Headroom 52/55). Install: `pip install tokenslim-py`.
@@ -29,11 +34,6 @@ A local tool that scores AI-agent code drift 0–100. Same command, same version
 *Android app · Kotlin*
 One AI assistant is not enough — build a whole team. A personal roster of AI assistants on Android: create and organise multiple Gemini-powered bots, chat with each one, connect apps, and approve bot actions through a built-in approval protocol. Jetpack Compose UI, Room database, MVVM.
 [Download v2.1 (APK)](https://github.com/kamalmosadegh/botroster/releases/tag/v2.1) · [Source](https://github.com/kamalmosadegh/botroster)
-
-### pdf-slice — PDF Extraction, Zero Silent Failures
-*Developer tooling · Python*
-A PDF-to-markdown extractor engineered so it can never silently return wrong content: cache keyed by full URL + SHA-256 content hash, automatic OCR fallback, per-page provenance metadata and RAG-ready chunks. Ships with an MCP server for AI coding agents.
-[Source](https://github.com/kamalmosadegh/pdf-slice)
 
 ### DipCatcher — Bitcoin Trading Bot
 *Algorithmic trading · TypeScript*
