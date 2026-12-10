@@ -16,6 +16,7 @@ I am an Independent Software Engineer focused on AI automation, document intelli
 ## Selected Projects
 
 ### pdf-slice — PDF Extraction, Zero Silent Failures
+**🚀 NEW · FEATURED**
 *Developer tooling · Python*
 A PDF-to-markdown extractor engineered so it can never silently return wrong content: cache keyed by full URL + SHA-256 content hash, automatic OCR fallback, per-page provenance metadata and RAG-ready chunks. Ships with an MCP server for AI coding agents.
 [Source](https://github.com/kamalmosadegh/pdf-slice)
@@ -37,7 +38,7 @@ One AI assistant is not enough — build a whole team. A personal roster of AI a
 
 ### DipCatcher — Bitcoin Trading Bot
 *Algorithmic trading · TypeScript*
-Patient dip-buying strategy with strict risk guardrails. Backtest results: **+$13.67 net PnL, 100% win rate, 0.67% max drawdown**; validated in a 24-hour live run.
+Patient dip-buying strategy with strict risk guardrails. Backtest results: **+$13.67 net PnL · 2 trades (small sample, not validated)**; 0.67% max drawdown.
 [Source](https://github.com/kamalmosadegh/dipcatcher)
 
 ### TrophyDrift — Rarity Forecaster
