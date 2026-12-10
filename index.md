@@ -1,19 +1,29 @@
-# Kamal Mosadegh — Freelance Developer
+# Kamal Mosadegh — Independent Software Engineer
 
-Freelance Developer — Algorithmic Trading Bots · HTML5 Games · Data Models & Forecasting · TradingView Indicators
+Independent Software Engineer — AI Automation · Document Intelligence · MCP Integrations
 
-- **16** projects shipped in Nov 2026
+- **72.5%** — LLM token cost cut (TokenSlim, measured, 2,150 → 592 tokens)
 - **1 day** — fastest full game build
 - **100%** tested end-to-end before shipping
 - **2** digital products for sale
 
-**Hire me:** send a brief to kamalmosadegh6977@gmail.com
+**Contact:** kamalmosadegh6977@gmail.com — project inquiries and collaboration
 
 ## About
 
-I turn briefs into working, verified products — fast. In November 2026 I designed and built sixteen complete projects: an algorithmic Bitcoin trading bot that backtested at +$13.67 net PnL with a 0.67% max drawdown, a forecasting model that beat both reference baselines, a valuation model ranking 204 token protocols, two complete browser games, a programmatic news-infographic generator, an Android AI bot manager, a CSV reader running 7.8× faster than the reference implementation, a push-optimal Sokoban solver, a PDF extraction tool engineered to never silently return wrong content, a tiny stack virtual machine that runs bytecode programs exactly to spec, a patch tool that applies AI-written edits in four formats, a faster static site generator, and short generative-text programs with built-in length guards. Every project is tested end-to-end before it ships. I also build and sell my own digital products on Gumroad.
+I am an Independent Software Engineer focused on AI automation, document intelligence, and MCP integrations. My open-source library [TokenSlim](https://github.com/kamalmosadegh/tokenslim) cut LLM agent token costs by 72.5% on a realistic transcript (2,150 → 592 tokens, measured), keeping 55/55 facts in a head-to-head test where Headroom kept 52/55. My PDF extraction tool [pdf-slice](https://github.com/kamalmosadegh/pdf-slice) recovers 100% of words on white, scanned, multilingual and table fixtures, with zero silent errors across 26 test groups, and ships an MCP server (extract_pdf, verify_pdf) for AI coding agents. I also build developer tools like [DriftClean](https://github.com/kamalmosadegh/driftclean), which scores AI-agent code drift, and [BotRoster](https://github.com/kamalmosadegh/botroster), an Android manager for Gemini-powered assistants. Beyond that I ship experimental work in algorithmic trading, forecasting, and browser games — presented separately from my primary AI and software-engineering focus.
 
 ## Selected Projects
+
+### TokenSlim — LLM Token Reduction, Verifiably
+*Developer tooling · Python*
+A zero-dependency library + CLI that cuts LLM agent token costs — audit, truncate, compact, cache, budget — where every claimed saving ships with a runnable fact-recall check. On a realistic transcript: **72.5% fewer tokens (2,150 → 592, measured)**; head-to-head vs Headroom on identical inputs: **55/55 facts kept** (Headroom 52/55). Install: `pip install tokenslim-py`.
+[Source](https://github.com/kamalmosadegh/tokenslim)
+
+### DriftClean — AI-Agent Code Drift Scorer
+*Developer tooling · TypeScript*
+A local tool that scores AI-agent code drift 0–100. Same command, same version: **own source 100, lodash 26, requests 4**. Available on npm as driftclean@0.1.0 — run `npx driftclean .`, no API key, nothing leaves your machine.
+[Source](https://github.com/kamalmosadegh/driftclean)
 
 ### BotRoster — AI Bot Manager
 *Android app · Kotlin*
@@ -101,11 +111,33 @@ A tiny program that writes one short passage — 188 characters about a lighthou
 
 ## Skills
 
-TypeScript · JavaScript · Python · Pine Script · HTML5 Canvas · WebAudio · Algorithmic Trading · Backtesting · Data Modelling · Forecasting · Game Development · Remotion · SEO Content · Rapid Prototyping
+AI Automation · MCP · Document Intelligence · LLM Token Optimization · OCR · RAG · TypeScript · JavaScript · Python · Pine Script · HTML5 Canvas · WebAudio · Algorithmic Trading · Backtesting · Data Modelling · Forecasting · Game Development · Remotion · SEO Content · Rapid Prototyping
 
 ## Services
 
-Trading bots & backtesting systems · TradingView indicators & strategies · Browser games & interactive tools · Data models, forecasting & dashboards · Faceless video pipelines. Remote, worldwide — send a brief and get a plan, a price and a delivery date.
+AI automation & MCP integrations · Document processing & PDF extraction · Python & TypeScript developer tools. Also: trading systems, forecasting, browser games. Remote, worldwide — email for project inquiries and collaboration.
+
+## Frequently Asked Questions
+
+**Who is Kamal Mosadegh?**
+
+Kamal Mosadegh is an Independent Software Engineer focused on AI automation, document intelligence, and MCP integrations. He builds open-source developer tools with measured, reproducible results, including TokenSlim and pdf-slice.
+
+**What is TokenSlim and what did it measure?**
+
+TokenSlim is a zero-dependency Python library and CLI that cuts LLM agent token costs. On a realistic transcript it cut token costs by 72.5% (2,150 → 592 tokens, measured), and in a head-to-head fact-recall test it kept 55/55 facts where Headroom kept 52/55. Install it with: pip install tokenslim-py.
+
+**What MCP tools has Kamal Mosadegh built?**
+
+pdf-slice ships an MCP server for AI coding agents exposing two tools, extract_pdf and verify_pdf, for PDF-to-Markdown extraction with content-hash caching, OCR fallback, and per-page provenance.
+
+**What is pdf-slice?**
+
+pdf-slice is a PDF-to-Markdown extractor engineered to never silently return wrong content. It recovers 100% of words on white, scanned, multilingual and table fixtures, with zero silent errors across 26 test groups, and ships an MCP server for AI coding agents.
+
+**How can I contact Kamal Mosadegh?**
+
+Email kamalmosadegh6977@gmail.com for project inquiries and collaboration.
 
 ---
 

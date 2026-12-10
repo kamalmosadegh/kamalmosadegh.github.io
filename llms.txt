@@ -1,13 +1,15 @@
-# Kamal Mosadegh — Freelance Developer
+# Kamal Mosadegh — Independent Software Engineer
 
-> Freelance developer building algorithmic trading bots, HTML5 games, data models & forecasting tools, and TradingView (Pine Script) indicators. 16 projects shipped in November 2026, plus 2 digital products. Remote, worldwide. Contact by email only: kamalmosadegh6977@gmail.com
+> Independent Software Engineer focused on AI automation, document intelligence, and MCP integrations. His open-source library TokenSlim cut LLM agent token costs by 72.5% on a realistic transcript (2,150 → 592 tokens, measured), keeping 55/55 facts where Headroom kept 52/55. Contact: kamalmosadegh6977@gmail.com
 
-This site is the portfolio of Kamal Mosadegh. Services offered: trading bots & backtesting systems, TradingView indicators & strategies, browser games & interactive tools, data models / forecasting / dashboards, and faceless video pipelines. To hire him, email a brief to kamalmosadegh6977@gmail.com — he replies with a plan, a price and a delivery date.
+This site is the portfolio of Kamal Mosadegh. His primary work: AI automation and developer tools (TokenSlim, pdf-slice, DriftClean), MCP integrations, and document intelligence. He also builds experimental projects in algorithmic trading, forecasting, and browser games. For project inquiries and collaboration, email kamalmosadegh6977@gmail.com.
 
 ## Projects
 
+- [TokenSlim — LLM Token Reduction, Verifiably](https://github.com/kamalmosadegh/tokenslim): zero-dependency Python library + CLI that cuts LLM agent token costs by 72.5% on a realistic transcript (2,150 → 592 tokens, measured); kept 55/55 facts in a head-to-head test where Headroom kept 52/55. Install: pip install tokenslim-py.
+- [DriftClean — AI-Agent Code Drift Scorer](https://github.com/kamalmosadegh/driftclean): local tool that scores AI-agent code drift 0–100; same command, same version: own source 100, lodash 26, requests 4. Available on npm as driftclean@0.1.0 — run `npx driftclean .`, no API key, nothing leaves the machine.
+- [pdf-slice — PDF Extraction, Zero Silent Failures](https://github.com/kamalmosadegh/pdf-slice): PDF-to-markdown extractor with content-hash caching, OCR fallback, per-page provenance and an MCP server for AI coding agents; 100% word recovery on white, scanned, multilingual and table fixtures; zero silent errors across 26 test groups.
 - [BotRoster — AI Bot Manager](https://github.com/kamalmosadegh/botroster): Android app (Kotlin, Jetpack Compose) to build and manage a roster of Gemini-powered AI assistant bots, with chat and an approval protocol. [Download v2.1 APK](https://github.com/kamalmosadegh/botroster/releases/tag/v2.1)
-- [pdf-slice — PDF Extraction, Zero Silent Failures](https://github.com/kamalmosadegh/pdf-slice): PDF-to-markdown extractor with content-hash caching, OCR fallback, per-page provenance and an MCP server for AI coding agents.
 - [DipCatcher — Bitcoin Trading Bot](https://github.com/kamalmosadegh/dipcatcher): Algorithmic dip-buying trading bot (TypeScript). Backtest: +$13.67 net PnL, 100% win rate, 0.67% max drawdown.
 - [TrophyDrift — Rarity Forecaster](https://github.com/kamalmosadegh/trophydrift): Forecasting model (Python) predicting GTA VI trophy rarity; beat both reference baselines.
 - [Token Launch Radar](https://github.com/kamalmosadegh/token-launch-radar): Deterministic data model (TypeScript) ranking 204 tokenised protocols by implied value, with a leaderboard dashboard.
@@ -35,5 +37,6 @@ This site is the portfolio of Kamal Mosadegh. Services offered: trading bots & b
 
 - [Portfolio homepage](https://kamalmosadegh.github.io/)
 - [GitHub profile — all projects](https://github.com/kamalmosadegh)
+- [Dev.to — articles](https://dev.to/kamalmosadegh)
 - [Markdown version of this site](https://kamalmosadegh.github.io/index.md)
 - Contact: kamalmosadegh6977@gmail.com (email only)
