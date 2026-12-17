@@ -1,0 +1,179 @@
+---
+const projects = [
+  { id:'pdf-slice', tag:'Document AI · MCP', title:'pdf-slice', color:'#22d3ee',
+    line:'PDF to Markdown that refuses to fail quietly.',
+    body:'Measured 84.5 on my benchmark, 11.5 points ahead of Marker at 73.0. On corrupted PDFs it went from 8 of 24 silent failures to 0 of 24 after a signalling fix, with 38 hard tests behind it.',
+    stats:[['84.5','benchmark score'],['+11.5','vs Marker 73.0'],['0/24','silent failures']],
+    link:'https://github.com/kamalmosadegh/pdf-slice' },
+  { id:'mcp-weight', tag:'MCP · Token cost', title:'Lightest MCP server', color:'#a78bfa',
+    line:'226 tokens before the first tool call. The heaviest measured 24,287.',
+    body:'On the Polycracker MCP bloat board, pdf-slice is the lightest of 15 servers at 226 turn-1 tokens across two tools. Tool definitions are a tax every turn pays, so I measure the tax.',
+    stats:[['226','turn-1 tokens'],['24,287','heaviest measured'],['15','servers compared']],
+    link:'https://github.com/kamalmosadegh' },
+  { id:'tokenslim', tag:'Agents · Context', title:'TokenSlim', color:'#34d399',
+    line:'353,523 tokens down to 7,522. All 55 checked facts still answered.',
+    body:'One audited setup carried 116,031 tokens of tool definitions, resent every turn before any history. Restructuring the context instead of truncating it kept 55 of 55 facts and cut the bill by about 98 percent.',
+    stats:[['116,031','definition tokens'],['7,522','after restructure'],['55/55','facts retained']],
+    link:'https://github.com/kamalmosadegh' },
+  { id:'voice', tag:'Voice AI · On-prem', title:'On-prem voice assistant', color:'#fbbf24',
+    line:'Spanish voice agent, local LLM and RAG. It refuses instead of guessing.',
+    body:'Built to a real on-prem specification: local model, citations, and a hard refusal when the answer is not in the documents. Scored 75 against Bland at 67 on my own requirement-fit rubric, labelled as mine, not independent.',
+    stats:[['75','own rubric score'],['67','Bland, same rubric'],['245','tests green']],
+    link:'https://github.com/kamalmosadegh/onprem-voice-assistant' },
+  { id:'audit', tag:'Silent failures · Audit', title:'Silent Failure Audit', color:'#fb7185',
+    line:'Green is a claim. A number is evidence.',
+    body:'I measure where AI pipelines fail without telling anyone: wrong document served with a 200 OK, quota burned with no receipt, output nobody can verify. Free 48-hour diagnosis, three slots a week.',
+    stats:[['48h','free diagnosis'],['3','slots per week'],['0','silent passes']],
+    link:'mailto:silentfailureaudit@proton.me' },
+];
+---
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Kamal Mosadegh — AI Engineer, MCP, RAG, Document AI</title>
+<meta name="description" content="Kamal Mosadegh measures silent failures in AI pipelines: pdf-slice 84.5, lightest MCP server at 226 tokens, 353,523 to 7,522 tokens with 55/55 facts retained."/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>K</text></svg>"/>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<header>
+  <a class="brand" href="#" aria-label="Kamal Mosadegh home">KM<span>.</span></a>
+  <nav aria-label="Profiles">
+    <a href="https://github.com/kamalmosadegh">GitHub</a>
+    <a href="https://dev.to/kamalmosadegh">Dev.to</a>
+    <a href="https://www.linkedin.com/in/kamalmosadegh">LinkedIn</a>
+    <a class="cta" href="mailto:silentfailureaudit@proton.me">Free diagnosis</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" aria-label="Introduction">
+    <p class="kicker">AI Engineer · MCP · RAG · Document AI</p>
+    <h1 class="split">I measure what AI pipelines hide.</h1>
+    <p class="sub">Kamal Mosadegh. Silent failures, token burn, unverifiable output — measured with denominators, published with the losses included.</p>
+    <p class="hint">Scroll, drag, or use the arrows to walk the receipts.</p>
+  </section>
+  <section class="stage" aria-label="Measured projects">
+    {projects.map((p,i)=>(
+      <article class="card" data-index={i} data-color={p.color} aria-label={p.title}>
+        <p class="tag">{p.tag}</p>
+        <h2>{p.title}</h2>
+        <p class="line">{p.line}</p>
+        <p class="body">{p.body}</p>
+        <dl class="stats">{p.stats.map(s=>(<div><dt>{s[0]}</dt><dd>{s[1]}</dd></div>))}</dl>
+        <a class="open" href={p.link}>Open evidence →</a>
+      </article>
+    ))}
+  </section>
+  <div class="controls">
+    <button id="prev" aria-label="Previous project">←</button>
+    <div class="dots" role="tablist" aria-label="Project selector">
+      {projects.map((p,i)=>(<button class="dot" data-index={i} aria-label={`Show ${p.title}`}></button>))}
+    </div>
+    <button id="next" aria-label="Next project">→</button>
+  </div>
+  <p class="counter" aria-live="polite"><span id="cur">01</span> / 0{projects.length}</p>
+</main>
+<footer>
+  <p>Every number on this page was measured and can be re-run. Ask me how.</p>
+  <a href="mailto:silentfailureaudit@proton.me">silentfailureaudit@proton.me</a>
+</footer>
+<script>
+import * as THREE from 'three';
+import { gsap } from 'gsap';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cards=[...document.querySelectorAll('.card')];
+const dots=[...document.querySelectorAll('.dot')];
+let cur=0, lock=false;
+// split headline
+const h=document.querySelector('.split');
+h.innerHTML=h.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+if(!reduced) gsap.from('.w',{y:40,opacity:0,stagger:.07,duration:.9,ease:'power3.out'});
+// three scene: measurement grid + particle waveform
+const canvas=document.getElementById('scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,100);
+camera.position.set(0,2.2,9);
+const N=2600, pos=new Float32Array(N*3), base=[];
+for(let i=0;i<N;i++){const x=(Math.random()-.5)*22,z=(Math.random()-.5)*14;base.push([x,z]);pos.set([x,0,z],i*3);}
+const geo=new THREE.BufferGeometry();
+geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const mat=new THREE.PointsMaterial({color:0x22d3ee,size:.045,transparent:true,opacity:.85});
+scene.add(new THREE.Points(geo,mat));
+const grid=new THREE.GridHelper(26,52,0x164e63,0x0b2530);
+grid.position.y=-1.6; scene.add(grid);
+let mx=0,my=0,targetColor=new THREE.Color(cards[0].dataset.color);
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+const clock=new THREE.Clock();
+(function tick(){requestAnimationFrame(tick);const t=reduced?0:clock.getElapsedTime();
+ const p=geo.attributes.position.array;
+ for(let i=0;i<N;i++){const[x,z]=base[i];p[i*3+1]=Math.sin(x*.55+t*1.4)*Math.cos(z*.7+t)*.55+Math.sin((x+z)*.3-t)*.25;}
+ geo.attributes.position.needsUpdate=true;
+ mat.color.lerp(targetColor,.04);
+ camera.position.x+=((mx*2.4)-camera.position.x)*.04;
+ camera.position.y+=((2.2-my*1.4)-camera.position.y)*.04;
+ camera.lookAt(0,0,0);renderer.render(scene,camera);})();
+function show(n){
+ cur=(n+cards.length)%cards.length;
+ cards.forEach((c,i)=>c.classList.toggle('active',i===cur));
+ dots.forEach((d,i)=>d.classList.toggle('on',i===cur));
+ document.getElementById('cur').textContent=String(cur+1).padStart(2,'0');
+ targetColor=new THREE.Color(cards[cur].dataset.color);
+ document.documentElement.style.setProperty('--accent',cards[cur].dataset.color);
+ if(!reduced) gsap.fromTo(cards[cur],{y:36,opacity:0},{y:0,opacity:1,duration:.65,ease:'power3.out'});
+}
+function step(d){if(lock)return;lock=true;show(cur+d);setTimeout(()=>lock=false,650);}
+document.getElementById('next').onclick=()=>step(1);
+document.getElementById('prev').onclick=()=>step(-1);
+dots.forEach(d=>d.onclick=()=>show(+d.dataset.index));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+let wheelAcc=0;
+addEventListener('wheel',e=>{wheelAcc+=e.deltaY;if(Math.abs(wheelAcc)>90){step(wheelAcc>0?1:-1);wheelAcc=0;}},{passive:true});
+let tx=null;
+addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>48)step(dx<0?1:-1);tx=null;},{passive:true});
+show(0);
+</script>
+<style>
+:root{--accent:#22d3ee;--ink:#e8f4f8;--mut:#93a7b4}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:#04090e;color:var(--ink);font-family:ui-sans-system,system-ui,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+#scene{position:fixed;inset:0;width:100%;height:100%}
+.vignette{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 40%,rgba(2,6,10,.88) 100%);pointer-events:none}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;z-index:5}
+.brand{font-weight:800;font-size:26px;color:var(--ink);text-decoration:none}.brand span{color:var(--accent)}
+nav{display:flex;gap:20px;align-items:center}nav a{color:var(--mut);text-decoration:none;font-size:14px}nav a:hover{color:var(--ink)}
+nav .cta{border:1px solid var(--accent);color:var(--accent);padding:8px 14px;border-radius:999px}
+main{position:relative;z-index:2;height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:76px 28px 56px;max-width:1180px;margin:0 auto;width:100%}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--accent);margin:0 0 14px}
+h1{font-size:clamp(34px,4.6vw,58px);line-height:1.02;margin:0 0 16px;max-width:13ch}
+h1 .w{display:inline-block}
+.sub{color:var(--mut);font-size:clamp(15px,2vw,19px);max-width:56ch;margin:0}
+.hint{color:#5d7282;font-size:13px;margin:14px 0 0}
+.stage{position:relative;margin-top:22px;min-height:0}
+.card{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px);transition:opacity .45s,transform .45s;background:rgba(6,16,24,.66);border:1px solid rgba(148,197,220,.16);border-left:3px solid var(--accent);border-radius:18px;padding:20px 26px;backdrop-filter:blur(10px)}
+.card.active{opacity:1;pointer-events:auto;transform:none;position:relative}
+.tag{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 8px}
+.card h2{margin:0 0 8px;font-size:clamp(26px,4vw,42px)}
+.line{font-size:clamp(16px,2.4vw,22px);margin:0 0 10px;font-weight:600}
+.body{color:var(--mut);max-width:68ch;margin:0 0 18px;line-height:1.55}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin:0 0 18px}
+.stats dt{font-size:clamp(24px,3.4vw,38px);font-weight:800;color:var(--accent)}
+.stats dd{margin:2px 0 0;color:var(--mut);font-size:13px}
+.open{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}
+.controls{display:flex;align-items:center;gap:18px;margin-top:16px;position:relative;z-index:6}
+.controls button{background:rgba(10,24,34,.8);color:var(--ink);border:1px solid rgba(148,197,220,.25);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:18px}
+.dots{display:flex;gap:9px}.controls .dot{width:11px;height:11px;padding:0;border-radius:50%;background:#27404f}
+.dot.on{background:var(--accent)}
+.counter{position:fixed;right:28px;bottom:64px;color:var(--mut);font-variant-numeric:tabular-nums;z-index:5}
+footer{position:fixed;left:28px;right:28px;bottom:18px;display:flex;justify-content:space-between;gap:16px;color:#5d7282;font-size:13px;z-index:5}
+footer a{color:var(--mut)}
+@media(max-width:640px){nav a:not(.cta){display:none}main{padding:70px 18px 60px;justify-content:flex-start}.hint{display:none}.body{font-size:14px}.stats{gap:20px;margin-bottom:12px}.stage{min-height:0}.card{padding:20px}.counter{display:none}footer{flex-direction:column;gap:2px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</body>
+</html>
