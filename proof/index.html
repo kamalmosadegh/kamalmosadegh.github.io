@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof ledger — Kamal Mosadegh</title>
+<meta name="description" content="External, verifiable receipts for Kamal Mosadegh's measurement work: independent confirmations, shipped checks, and adoptions by other maintainers.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px 64px;line-height:1.55;color:#1a1a1a;background:#fff}
+h1{font-size:1.7rem;margin-bottom:4px}
+.sub{color:#555;margin-top:0}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:.95rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e5e5e5;vertical-align:top}
+th{border-bottom:2px solid #ccc}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.confirmed{background:#e6f4ea;color:#137333}
+.shipped{background:#e8f0fe;color:#1a56db}
+.adopted{background:#fef7e0;color:#b06000}
+.accepted{background:#f3e8fd;color:#681da8}
+.committed{background:#f1f3f4;color:#444}
+.note{margin-top:28px;color:#444;font-size:.92rem}
+a{color:#1a56db}
+</style>
+</head>
+<body>
+<h1>Proof ledger</h1>
+<p class="sub">Kamal Mosadegh — external receipts only. Every row is something another person or an independent board did, labelled by how far it actually went. Last updated 2026-12-18.</p>
+
+<table>
+<thead><tr><th>Date</th><th>Source</th><th>What happened</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>2026-12-18</td><td>Trần Hoàng Tú</td><td>Shipped v1.1 of his MCP config security auditor implementing all three checks Kamal suggested (bare command path, relative script argument path, insecure config file permissions), with unit tests.</td><td><span class="tag shipped">shipped</span></td></tr>
+<tr><td>2026-12-16</td><td>PDFops (independent tester)</td><td>Found a real quiet-partial bug in pdf-slice 1.1.4 unprompted: image text silently dropped at exactly 200 native characters. After the 1.1.5 fix, PDFops independently confirmed it from the published PyPI wheel.</td><td><span class="tag confirmed">confirmed</span></td></tr>
+<tr><td>2026-12-16</td><td>Sarvar Naddaf</td><td>Agreed platform-carried fields are not automatically trusted and committed to adding Kamal's per-field provenance test to his hardening backlog.</td><td><span class="tag committed">committed</span></td></tr>
+<tr><td>2026-12-15</td><td>Docling — Jeff Witt (wittjeff)</td><td>Adopted Kamal's grid-seeding design in PR #5912: 9/9 tables matched cell-for-cell, including empty cells.</td><td><span class="tag adopted">adopted</span></td></tr>
+<tr><td>2026-12-15</td><td>Docling — piggyatbaqaqi</td><td>Adopted Kamal's orientation/OSD comparison points into docling issues #5887 and docling-core #1155.</td><td><span class="tag adopted">adopted</span></td></tr>
+<tr><td>2026-12-14</td><td>Polycracker MCP Bloat Leaderboard</td><td>Lists pdf-slice as the lightest of 15 MCP servers measured: 226 turn-1 tokens across two tools (snapshot 2026-12-14). <a href="https://ecu.polycracker.dev/leaderboard/?snapshot=2026-12-14">Board</a></td><td><span class="tag confirmed">confirmed</span></td></tr>
+<tr><td>2026-12-14</td><td>Unstructured — HYYAlex</td><td>Implemented both of Kamal's checks in issue #4943; four cases that failed before now pass.</td><td><span class="tag shipped">shipped</span></td></tr>
+<tr><td>2026-12-14</td><td>pineforge-engine — luisleo526</td><td>Accepted Kamal's three cache guards in #1579 (DST/session-day key, resolution-count test, full session string). Scheduled, not yet landed.</td><td><span class="tag accepted">accepted</span></td></tr>
+<tr><td>2026-12-13</td><td>Docling — hirthickraj2015</td><td>Kamal's with/without-annotations invariant caught a trailing empty cell surviving sheet trim in #5908; fixed with both tests in PR #5909.</td><td><span class="tag adopted">adopted</span></td></tr>
+<tr><td>2026-12-06</td><td>Sachin Shah</td><td>Adopted Kamal's ink-coverage, rotation, and row-count checks for PDF extraction.</td><td><span class="tag adopted">adopted</span></td></tr>
+<tr><td>2026-12-03</td><td>VeilPress — Lukas (lukaslabs)</td><td>Shipped Kamal's PDF black-box checks in VeilPress v1.1.1.</td><td><span class="tag shipped">shipped</span></td></tr>
+</tbody>
+</table>
+
+<p class="note"><strong>What is not claimed here:</strong> no merged PR in a major repository yet, and no LinkedIn recommendations yet. The pdf-slice benchmark score of 84.5 is Kamal's own measurement and is still awaiting independent reproduction. Rows labelled accepted or committed have not shipped.</p>
+<p class="note">Contact: <a href="mailto:silentfailureaudit@proton.me">silentfailureaudit@proton.me</a> · <a href="https://github.com/kamalmosadegh">github.com/kamalmosadegh</a></p>
+</body>
+</html>
