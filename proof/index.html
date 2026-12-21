@@ -18,17 +18,19 @@ th{border-bottom:2px solid #ccc}
 .adopted{background:#fef7e0;color:#b06000}
 .accepted{background:#f3e8fd;color:#681da8}
 .committed{background:#f1f3f4;color:#444}
+.merged{background:#e6f4ea;color:#137333}
 .note{margin-top:28px;color:#444;font-size:.92rem}
 a{color:#1a56db}
 </style>
 </head>
 <body>
 <h1>Proof ledger</h1>
-<p class="sub">Kamal Mosadegh — external receipts only. Every row is something another person or an independent board did, labelled by how far it actually went. Last updated 2026-12-18.</p>
+<p class="sub">Kamal Mosadegh — external receipts only. Every row is something another person or an independent board did, labelled by how far it actually went. Last updated 2026-12-21.</p>
 
 <table>
 <thead><tr><th>Date</th><th>Source</th><th>What happened</th><th>Status</th></tr></thead>
 <tbody>
+<tr><td>2026-12-21</td><td>microsoft/apm #7411</td><td>1 merged PR in microsoft/apm (#7411): repeated --target silently kept only the last value; fix merged 2026-12-21. <a href="https://github.com/microsoft/apm/pull/7411">PR</a></td><td><span class="tag merged">merged</span></td></tr>
 <tr><td>2026-12-18</td><td>Khushal Jain</td><td>Shipped Kamal's cache-freshness suggestion in his NSE India MCP update — every MCP response now carries cache metadata — and credited Kamal by name on LinkedIn.</td><td><span class="tag shipped">shipped</span></td></tr>
 <tr><td>2026-12-18</td><td>mattpocock/skills #1512</td><td>Triage formalised Kamal's Dec 5 small-diff point into the Agent Brief as an enhancement: below roughly 20 lines, review both axes in the main context and skip sub-agents — a 6-line diff had cost about 43k tokens. <a href="https://github.com/mattpocock/skills/issues/1512">Issue</a></td><td><span class="tag adopted">adopted</span></td></tr>
 <tr><td>2026-12-18</td><td>Derek (ComPDF)</td><td>Ran the 41-position sweep Kamal suggested and reported the numbers back: the 0.5B model was right on 35/41 positions, the 7B on 21/41, with positions 28-41 all wrong and zero flips.</td><td><span class="tag adopted">adopted</span></td></tr>
@@ -47,7 +49,7 @@ a{color:#1a56db}
 </tbody>
 </table>
 
-<p class="note"><strong>What is not claimed here:</strong> no merged PR in a major repository yet, and no LinkedIn recommendations yet. The pdf-slice benchmark score of 84.5 is Kamal's own measurement and is still awaiting independent reproduction. Rows labelled accepted or committed have not shipped.</p>
+<p class="note"><strong>What is not claimed here:</strong> no LinkedIn recommendations yet. The pdf-slice benchmark score of 84.5 is Kamal's own measurement and is still awaiting independent reproduction. Rows labelled accepted or committed have not shipped.</p>
 <p class="note">Contact: <a href="mailto:silentfailureaudit@proton.me">silentfailureaudit@proton.me</a> · <a href="https://github.com/kamalmosadegh">github.com/kamalmosadegh</a></p>
 </body>
 </html>
