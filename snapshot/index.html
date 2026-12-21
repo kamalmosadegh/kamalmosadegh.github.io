@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent-Failure Snapshot — $99, 48 hours — Kamal Mosadegh</title>
+<meta name="description" content="A $99, 48-hour measurement of one workflow: how many cases report success and still come out wrong, missing, or from the wrong document. Findings only, with the denominator shown.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px 64px;line-height:1.55;color:#1a1a1a;background:#fff}
+h1{font-size:1.7rem;margin-bottom:4px}
+h2{font-size:1.15rem;margin-top:32px}
+.sub{color:#555;margin-top:0}
+.price{font-size:1.05rem;font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;word-break:break-all;background:#f1f3f4;padding:2px 6px;border-radius:4px}
+.note{margin-top:28px;color:#444;font-size:.92rem}
+a{color:#1a56db}
+li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<h1>Silent-Failure Snapshot — $99, 48 hours</h1>
+<p class="sub">Kamal Mosadegh — I measure silent failures: outputs that report success and are still wrong.</p>
+
+<p>Your pipeline says success. That does not mean the output is right.</p>
+
+<p>I measure one workflow against ground truth and give you a number: how many cases passed clean and still came out wrong, missing, or from the wrong document. In my own extraction runs that was 8 of 24 before a completeness check, and 0 of 24 after. Your number may be better or worse. Either way, you will see the denominator.</p>
+
+<h2>What you get</h2>
+<ul>
+<li>One measured silent-failure rate, with the denominator shown — for example 8 of 24, not &ldquo;some issues found&rdquo;</li>
+<li>The failing cases, listed one by one, so you can replay them</li>
+<li>A short note on where the failures enter: input, conversion, cache, or output check</li>
+<li>Delivery within 48 hours (see the clock rule below)</li>
+</ul>
+
+<h2>What this is not</h2>
+<ul>
+<li><strong>Findings only. No fixes are included.</strong> I show you the number and the cases. Fixing them is separate work.</li>
+<li>One workflow, one agreed slice. Not a full audit.</li>
+<li>Not a guarantee that your system is clean if the slice comes back clean. A clean slice is a clean slice, nothing more.</li>
+</ul>
+
+<h2>Price and terms</h2>
+<ul>
+<li class="price">$99, paid in full in DAI before I start.</li>
+<li><strong>Refund:</strong> if I find <strong>zero silent failures</strong> in the agreed cases, you get the $99 back. That is the only refund case. A result you dislike is still a result.</li>
+<li><strong>Credit:</strong> if you go on to a founding audit ($750), the full $99 counts toward it — 100% credit. You pay $651 more, not $750 again. The $99 counts inside the first 50%: $276 before the audit starts, $375 on report. The credit expires 30 days from Snapshot delivery.</li>
+<li><strong>Cap:</strong> 3 Snapshots per week, so the 48 hours stays real. If the week is full, I will tell you before you pay, not after.</li>
+<li><strong>Cases:</strong> a minimum of 10 known-answer cases, agreed in writing before payment. If you do not have known-answer samples, say so first — we agree the slice before you pay, not after.</li>
+<li><strong>Clock:</strong> the 48 hours run from the later of payment confirmed and complete inputs received.</li>
+<li><strong>Privacy:</strong> your data stays private. Nothing from your Snapshot is published without your written OK.</li>
+</ul>
+
+<h2>The full audit, for reference</h2>
+<p>The full silent-failure audit is $1,500, with three founding slots at $750. Audit terms: 50% in DAI before, 50% on report, report within 48 hours, and no guarantee, refund, or credit on the audit itself. The Snapshot credit above is the one exception, and it applies to the Snapshot only. The Snapshot is the small version: same method, one workflow, a number you can check before you decide anything bigger.</p>
+
+<h2>How to start</h2>
+<p>Email <a href="mailto:silentfailureaudit@proton.me">silentfailureaudit@proton.me</a> with one workflow and the known-answer cases you have. We do a fit check before any payment: if the slice cannot be measured, I will say so and you pay nothing.</p>
+
+<p>I am based in Isfahan, Iran, and I work remotely. Payment is DAI on Ethereum, to this address:</p>
+<p><code>0x263C6aEaff87B0D4f3922c3ab0aaF9CA7f71C97E</code></p>
+<p>Please confirm on your side that paying me this way is lawful for you before you send anything. Do not send payment before the fit check and the written agreement on cases.</p>
+
+<p class="note">— Kamal Mosadegh · <a href="/proof/">Proof ledger</a></p>
+</body>
+</html>
