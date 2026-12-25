@@ -25,11 +25,12 @@ a{color:#1a56db}
 </head>
 <body>
 <h1>Proof ledger</h1>
-<p class="sub">Kamal Mosadegh — external receipts only. Every row is something another person or an independent board did, labelled by how far it actually went. Last updated 2026-12-25. 5 landed fixes in microsoft/apm (#7411, #7239 and #7707 merged, #7663 and #7820 landed via train).</p>
+<p class="sub">Kamal Mosadegh — external receipts only. Every row is something another person or an independent board did, labelled by how far it actually went. Last updated 2026-12-26. 6 landed fixes in microsoft/apm: five merged directly (#7411, #7239, #7820, #7707, #7770) and one landed via train (#7663 via #7703).</p>
 
 <table>
 <thead><tr><th>Date</th><th>Source</th><th>What happened</th><th>Status</th></tr></thead>
 <tbody>
+<tr><td>2026-12-26</td><td>microsoft/apm #7770</td><td>Sixth landed fix in microsoft/apm, fifth direct merge: skill_subset conflict notices now follow the selection, so declaring a selection no longer warns about skills no tier selected. Merged 2026-12-26 Tehran (merge commit dadaaf61); closes #7728; Daniel thanked Kamal and said it ships in release 1.0.2. <a href="https://github.com/microsoft/apm/pull/7770">PR</a></td><td><span class="tag merged">merged</span></td></tr>
 <tr><td>2026-12-25</td><td>microsoft/apm #7707</td><td>Fifth landed fix in microsoft/apm, fourth direct merge: parenthesised-link handling registered in the retired-renders ledger (pre-7705-parenthesised-link). Merged 2026-12-25 Tehran (head b4f99e71); closes #7705; Daniel: ships in the next release. <a href="https://github.com/microsoft/apm/pull/7707">PR</a></td><td><span class="tag merged">merged</span></td></tr>
 <tr><td>2026-12-25</td><td>pineforge-engine — luisleo526</td><td>Shipped in 2.0.0 the fix for Kamal's #1579 report (daily/weekly request.security with a session timezone about 1.9x slower on v1.16.0 than v1.14.0): session days resolved once instead of per bar, with a calendar-resolution-count test across daylight-saving changes. Maintainer's median of six rounds on Kamal's own script and bars: 17.21s on 1.16.0 to 0.96s on 2.0.0, faster than 1.14.0's 8.47s; credited Kamal's exact report. Issue closed as completed. <a href="https://github.com/pineforge-4pass/pineforge-engine/issues/1579">Issue</a></td><td><span class="tag shipped">shipped</span></td></tr>
 <tr><td>2026-12-24</td><td>microsoft/apm #7820</td><td>Fourth landed fix in microsoft/apm, third direct merge: install no longer silently replaces a symlinked apm-hooks.json without naming it. Merged 2026-12-24 by Daniel; closes #7818. Daniel thanked Kamal. <a href="https://github.com/microsoft/apm/pull/7820">PR</a></td><td><span class="tag merged">merged</span></td></tr>
