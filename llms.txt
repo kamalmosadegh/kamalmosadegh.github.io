@@ -60,6 +60,7 @@
 ## Links
 
 - [Portfolio homepage](https://kamalmosadegh.github.io/)
+- [Silent-pass rate, measured](https://kamalmosadegh.github.io/silent-pass-rate/) — green AI runs verified empty/wrong/incomplete divided by all green runs; 12/24 before the gate, 2/24 after, fixtures and script public at https://github.com/kamalmosadegh/silent-failure-ci
 - [GitHub profile — all projects](https://github.com/kamalmosadegh)
 - [Dev.to — articles](https://dev.to/kamalmosadegh)
 - [Markdown version of this site](https://kamalmosadegh.github.io/index.md)
