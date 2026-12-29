@@ -2,6 +2,13 @@
 
 > I measure silent failures in LLM and document pipelines: cases where a system reports success while losing or corrupting data. Every claim below carries its denominator and a public verification route.
 
+## Key pages
+
+- [Answers for buyers](https://kamalmosadegh.github.io/answers/): direct answers with denominators — silent failure definition, 8/24 to 0/24, $750 pilot terms, Iran and bank pre-clearance disclosure.
+- [Proof ledger](https://kamalmosadegh.github.io/proof/): every claim with its verification route, zeros printed.
+- [Silent-pass rate](https://kamalmosadegh.github.io/silent-pass-rate/): green runs independently verified empty, wrong, or incomplete, divided by all green runs; 12/24 before the gate, 2/24 after on public fixtures.
+- [Machine-readable proof](https://kamalmosadegh.github.io/proof.json)
+
 ## Verified proof
 
 - 6 fixes landed in microsoft/apm: 5 merged pull requests (#7411, #7239, #7707, #7820, #7770) plus 1 landed via maintainer train (#7663 via #7703). Verify: github.com/microsoft/apm/pulls?q=author%3Akamalmosadegh
