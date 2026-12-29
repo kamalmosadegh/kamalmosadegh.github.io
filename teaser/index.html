@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green runs. Empty output. I count both. — Kamal Mosadegh</title>
+<meta name="description" content="26-second proof teaser: 6 fixes landed in microsoft/apm, named in releases v1.0.1 and v1.0.2. Trusted external contributor, not a team member. $99 Snapshot, refund if zero silent failures found.">
+<link rel="canonical" href="https://kamalmosadegh.github.io/teaser/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Green runs. Empty output. I count both.">
+<meta property="og:description" content="6 fixes landed in microsoft/apm, named in v1.0.1 and v1.0.2. $99 Snapshot, refund if zero.">
+<meta property="og:url" content="https://kamalmosadegh.github.io/teaser/">
+<meta property="og:image" content="https://kamalmosadegh.github.io/assets/teaser-poster.jpg">
+<meta property="og:video" content="https://kamalmosadegh.github.io/assets/teaser.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23faf8f4'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' font-family='Georgia,serif' fill='%231c1a17'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+:root{--paper:#faf8f4;--surface:#fffdf8;--ink:#1c1a17;--ink-2:#4a463f;--ink-3:#716c61;--line:#e3ddd0;--line-strong:#c9c1ae;--accent:#b23a1d;--accent-ink:#fff6ef;--font-display:Georgia,"Times New Roman",serif;--font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--line-strong);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;padding:16px 0}
+.wordmark{font-family:var(--font-display);font-size:21px;font-weight:600;text-decoration:none;margin-right:auto}
+.wordmark span{color:var(--accent)}
+.nav nav{display:flex;gap:20px;align-items:center}
+.nav nav a{font-size:15px;color:var(--ink-2);text-decoration:none}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-size:15px;font-weight:500;padding:12px 20px;border-radius:8px}
+.btn:hover{background:var(--accent);color:var(--accent-ink)}
+.btn-quiet{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center;padding:64px 0 80px}
+h1{font-family:var(--font-display);font-weight:500;font-size:clamp(40px,5.4vw,64px);line-height:1.06;letter-spacing:-.01em;margin:0 0 20px;overflow-wrap:break-word}
+h1 .fail{color:var(--accent)}
+.lede{font-size:19px;color:var(--ink-2);max-width:34em;margin:0 0 24px}
+.proof{margin:0 0 32px;padding:0;list-style:none;color:var(--ink-2)}
+.proof li{border-top:1px solid var(--line);padding:12px 0}
+.proof .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.actions .btn{font-size:16px;padding:12px 24px}
+video{width:100%;max-width:380px;aspect-ratio:9/16;object-fit:cover;display:block;margin:0 auto;background:var(--ink);border:1px solid var(--line);border-radius:18px}
+footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--ink-3);font-size:14.5px}
+@media (max-width:880px){.hero{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:40px}.nav nav a.hide-m{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="/">Kamal Mosadegh<span>.</span></a>
+    <nav aria-label="Site">
+      <a class="hide-m" href="/proof/">Proof</a>
+      <a class="hide-m" href="/snapshot/">Snapshot</a>
+      <a class="hide-m" href="https://github.com/kamalmosadegh">GitHub</a>
+      <a class="btn" href="mailto:silentfailureaudit@proton.me">Email me</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Green runs. <span class="fail">Empty output.</span> I count both.</h1>
+      <p class="lede">A 26-second proof teaser. I find silent failures in AI agents and document pipelines, the ones that finish green and hand you nothing.</p>
+      <ul class="proof">
+        <li><span class="num">6</span> fixes landed in microsoft/apm: five merged pull requests plus one through the maintainer's train.</li>
+        <li>Named in releases <span class="num">v1.0.1</span> and <span class="num">v1.0.2</span>.</li>
+        <li>Trusted external contributor, not a team member.</li>
+        <li><span class="num">8/24</span> corrupted documents passed extraction silently; after denominator checks, <span class="num">0/24</span>.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="/snapshot/">Get the $99 Snapshot</a>
+        <a class="btn btn-quiet" href="/">Back to the homepage</a>
+      </div>
+      <p class="lede" style="font-size:15.5px;margin-top:20px">The $99 Snapshot: one pipeline, up to five agreed inputs, findings in 48 hours after complete inputs. Refund in full if it finds zero silent failures.</p>
+    </div>
+    <video src="/assets/teaser.mp4" poster="/assets/teaser-poster.jpg" muted playsinline controls preload="metadata" aria-label="26-second proof teaser: 6 fixes landed in microsoft/apm, named in v1.0.1 and v1.0.2"></video>
+  </div>
+</main>
+<footer>
+  <div class="wrap">Kamal Mosadegh, Isfahan, Iran. Proof ledger at <a href="/proof/">/proof/</a>, machine-readable at <a href="/proof.json">/proof.json</a> and <a href="/llms.txt">/llms.txt</a>.</div>
+</footer>
+</body>
+</html>

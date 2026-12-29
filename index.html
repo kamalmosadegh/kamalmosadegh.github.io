@@ -69,6 +69,13 @@ header{border-bottom:1px solid var(--line)}
 .plate figcaption{font-size:14px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:var(--s-3);margin-top:var(--s-3)}
 .plate figcaption .num{color:var(--ink-2)}
 
+/* teaser */
+.teaser{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-12);align-items:center;padding:0 0 var(--s-16)}
+.teaser h2{font-family:var(--font-display);font-weight:500;font-size:clamp(28px,3.4vw,38px);line-height:1.15;margin:0 0 var(--s-3)}
+.teaser p{color:var(--ink-2);max-width:36em;margin:0 0 var(--s-5)}
+.teaser video{width:100%;max-width:340px;aspect-ratio:9/16;object-fit:cover;display:block;margin:0 auto;background:var(--ink);border:1px solid var(--line);border-radius:var(--r-plate)}
+@media (max-width:880px){.teaser{grid-template-columns:minmax(0,1fr);gap:var(--s-8)}}
+
 /* ledger strip */
 .ledger{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface-2)}
 .ledger .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6);padding-top:var(--s-8);padding-bottom:var(--s-8)}
@@ -172,6 +179,18 @@ footer{border-top:1px solid var(--line);padding:var(--s-10) 0 var(--s-12)}
       <div class="fig" id="sieve" role="img" aria-label="Isometric line drawing of three stacked test sieves over a pan. Moving the pointer lifts one sieve clear of the stack."></div>
       <figcaption>Three sieves, one pan. What passes silently is the failure. Figure by <a href="https://github.com/lucasmarkes/hairline">hairline</a>, move your pointer over it.</figcaption>
     </figure>
+  </div>
+
+  <div class="wrap teaser">
+    <div>
+      <h2>The 26-second proof</h2>
+      <p>6 fixes landed in microsoft/apm, named in releases v1.0.1 and v1.0.2. Trusted external contributor, not a team member. The same denominator check is the $99 Snapshot: findings in 48 hours, refund if zero silent failures found.</p>
+      <div class="actions">
+        <a class="btn" href="/snapshot/">Get the $99 Snapshot</a>
+        <a class="btn btn-quiet" href="/teaser/">Open the teaser page</a>
+      </div>
+    </div>
+    <video src="/assets/teaser.mp4" poster="/assets/teaser-poster.jpg" muted playsinline controls preload="metadata" aria-label="26-second proof teaser: 6 fixes landed in microsoft/apm, named in v1.0.1 and v1.0.2"></video>
   </div>
 
   <div class="ledger" aria-label="Measured results">
