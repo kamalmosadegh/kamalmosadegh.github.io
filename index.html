@@ -1,1 +1,295 @@
-<!DOCTYPE html><html lang="en" data-astro-cid-lcdefpme><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kamal Mosadegh — AI Engineer, MCP, RAG, Document AI</title><meta name="description" content="Kamal Mosadegh measures silent failures in AI pipelines: pdf-slice 84.5, lightest MCP server at 226 tokens, 353,523 to 7,522 tokens with 55/55 facts retained."><link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;K&lt;/text&gt;&lt;/svg&gt;"><link rel="stylesheet" href="/_astro/index.DSPVgy-1.css"></head><body data-astro-cid-lcdefpme><canvas id="scene" aria-hidden="true" data-astro-cid-lcdefpme></canvas><div class="vignette" aria-hidden="true" data-astro-cid-lcdefpme></div><header data-astro-cid-lcdefpme><a class="brand" href="#" aria-label="Kamal Mosadegh home" data-astro-cid-lcdefpme>KM<span data-astro-cid-lcdefpme>.</span></a><nav aria-label="Profiles" data-astro-cid-lcdefpme><a href="https://github.com/kamalmosadegh" data-astro-cid-lcdefpme>GitHub</a><a href="https://dev.to/kamalmosadegh" data-astro-cid-lcdefpme>Dev.to</a><a href="https://www.linkedin.com/in/kamalmosadegh" data-astro-cid-lcdefpme>LinkedIn</a><a href="/proof/" data-astro-cid-lcdefpme>Proof</a><a href="/snapshot/" data-astro-cid-lcdefpme>Snapshot</a><a class="cta" href="mailto:silentfailureaudit@proton.me" data-astro-cid-lcdefpme>Free diagnosis</a></nav></header><main id="main" data-astro-cid-lcdefpme><section class="hero" aria-label="Introduction" data-astro-cid-lcdefpme><p class="kicker" data-astro-cid-lcdefpme>AI Engineer · MCP · RAG · Document AI</p><h1 class="split" data-astro-cid-lcdefpme>I measure what AI pipelines hide.</h1><p class="sub" data-astro-cid-lcdefpme>Kamal Mosadegh. Silent failures, token burn, unverifiable output — measured with denominators, published with the losses included.</p><p class="hint" data-astro-cid-lcdefpme>Scroll, drag, or use the arrows to walk the receipts.</p></section><section class="stage" aria-label="Measured projects" data-astro-cid-lcdefpme><article class="card" data-index="0" data-color="#38bdf8" aria-label="Merged in microsoft/apm" data-astro-cid-lcdefpme><p class="tag" data-astro-cid-lcdefpme>Open source · Merged</p><h2 data-astro-cid-lcdefpme>Merged in microsoft/apm</h2><p class="line" data-astro-cid-lcdefpme>A repeated flag silently dropped all but the last target. The fix is merged.</p><p class="body" data-astro-cid-lcdefpme>In Microsoft&#39;s Agent Package Manager, repeating --target kept only the last target with no warning. My fix merged repeated targets across eight commands, with tests that fail without it and pass with it. PR #7411 merged into main on Dec 21, 2026, with maintainer-added installed-CLI tests.</p><dl class="stats" data-astro-cid-lcdefpme><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>#7411</dt><dd data-astro-cid-lcdefpme>merged PR</dd></div><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>8</dt><dd data-astro-cid-lcdefpme>commands fixed</dd></div><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>0</dt><dd data-astro-cid-lcdefpme>targets dropped</dd></div></dl><a class="open" href="https://github.com/microsoft/apm/pull/7411" data-astro-cid-lcdefpme>Open evidence →</a></article><article class="card" data-index="1" data-color="#22d3ee" aria-label="pdf-slice" data-astro-cid-lcdefpme><p class="tag" data-astro-cid-lcdefpme>Document AI · MCP</p><h2 data-astro-cid-lcdefpme>pdf-slice</h2><p class="line" data-astro-cid-lcdefpme>PDF to Markdown that refuses to fail quietly.</p><p class="body" data-astro-cid-lcdefpme>Measured 84.5 on my own benchmark (not yet independently reproduced), 11.5 points ahead of Marker at 73.0. On corrupted PDFs it went from 8 of 24 silent failures to 0 of 24 after a signalling fix, with 38 hard tests behind it.</p><dl class="stats" data-astro-cid-lcdefpme><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>84.5</dt><dd data-astro-cid-lcdefpme>benchmark score</dd></div><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>+11.5</dt><dd data-astro-cid-lcdefpme>vs Marker 73.0</dd></div><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>0/24</dt><dd data-astro-cid-lcdefpme>silent failures</dd></div></dl><a class="open" href="https://github.com/kamalmosadegh/pdf-slice" data-astro-cid-lcdefpme>Open evidence →</a></article><article class="card" data-index="2" data-color="#a78bfa" aria-label="Lightest MCP server" data-astro-cid-lcdefpme><p class="tag" data-astro-cid-lcdefpme>MCP · Token cost</p><h2 data-astro-cid-lcdefpme>Lightest MCP server</h2><p class="line" data-astro-cid-lcdefpme>226 tokens before the first tool call. The heaviest measured 24,287.</p><p class="body" data-astro-cid-lcdefpme>On the Polycracker MCP bloat board, pdf-slice is the lightest of 15 servers at 226 turn-1 tokens across two tools. Tool definitions are a tax every turn pays, so I measure the tax.</p><dl class="stats" data-astro-cid-lcdefpme><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>226</dt><dd data-astro-cid-lcdefpme>turn-1 tokens</dd></div><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>24,287</dt><dd data-astro-cid-lcdefpme>heaviest measured</dd></div><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>15</dt><dd data-astro-cid-lcdefpme>servers compared</dd></div></dl><a class="open" href="https://github.com/kamalmosadegh" data-astro-cid-lcdefpme>Open evidence →</a></article><article class="card" data-index="3" data-color="#34d399" aria-label="TokenSlim" data-astro-cid-lcdefpme><p class="tag" data-astro-cid-lcdefpme>Agents · Context</p><h2 data-astro-cid-lcdefpme>TokenSlim</h2><p class="line" data-astro-cid-lcdefpme>353,523 tokens down to 7,522. All 55 checked facts still answered.</p><p class="body" data-astro-cid-lcdefpme>One audited setup carried 116,031 tokens of tool definitions, resent every turn before any history. Restructuring the context instead of truncating it kept 55 of 55 facts and cut the bill by about 98 percent.</p><dl class="stats" data-astro-cid-lcdefpme><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>116,031</dt><dd data-astro-cid-lcdefpme>definition tokens</dd></div><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>7,522</dt><dd data-astro-cid-lcdefpme>after restructure</dd></div><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>55/55</dt><dd data-astro-cid-lcdefpme>facts retained</dd></div></dl><a class="open" href="https://github.com/kamalmosadegh" data-astro-cid-lcdefpme>Open evidence →</a></article><article class="card" data-index="4" data-color="#fbbf24" aria-label="On-prem voice assistant" data-astro-cid-lcdefpme><p class="tag" data-astro-cid-lcdefpme>Voice AI · On-prem</p><h2 data-astro-cid-lcdefpme>On-prem voice assistant</h2><p class="line" data-astro-cid-lcdefpme>Spanish voice agent, local LLM and RAG. It refuses instead of guessing.</p><p class="body" data-astro-cid-lcdefpme>Built to a real on-prem specification: local model, citations, and a hard refusal when the answer is not in the documents. Scored 75 against Bland at 67 on my own requirement-fit rubric, labelled as mine, not independent.</p><dl class="stats" data-astro-cid-lcdefpme><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>75</dt><dd data-astro-cid-lcdefpme>own rubric score</dd></div><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>67</dt><dd data-astro-cid-lcdefpme>Bland, same rubric</dd></div><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>245</dt><dd data-astro-cid-lcdefpme>tests green</dd></div></dl><a class="open" href="https://github.com/kamalmosadegh/onprem-voice-assistant" data-astro-cid-lcdefpme>Open evidence →</a></article><article class="card" data-index="5" data-color="#fb7185" aria-label="Silent Failure Audit" data-astro-cid-lcdefpme><p class="tag" data-astro-cid-lcdefpme>Silent failures · Audit</p><h2 data-astro-cid-lcdefpme>Silent Failure Audit</h2><p class="line" data-astro-cid-lcdefpme>Green is a claim. A number is evidence.</p><p class="body" data-astro-cid-lcdefpme>I measure where AI pipelines fail without telling anyone: wrong document served with a 200 OK, quota burned with no receipt, output nobody can verify. Free 48-hour diagnosis, three slots a week.</p><dl class="stats" data-astro-cid-lcdefpme><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>48h</dt><dd data-astro-cid-lcdefpme>free diagnosis</dd></div><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>3</dt><dd data-astro-cid-lcdefpme>slots per week</dd></div><div data-astro-cid-lcdefpme><dt data-astro-cid-lcdefpme>0</dt><dd data-astro-cid-lcdefpme>silent passes</dd></div></dl><a class="open" href="mailto:silentfailureaudit@proton.me" data-astro-cid-lcdefpme>Open evidence →</a></article></section><div class="controls" data-astro-cid-lcdefpme><button id="prev" aria-label="Previous project" data-astro-cid-lcdefpme>←</button><div class="dots" role="tablist" aria-label="Project selector" data-astro-cid-lcdefpme><button class="dot" data-index="0" aria-label="Show Merged in microsoft/apm" data-astro-cid-lcdefpme></button><button class="dot" data-index="1" aria-label="Show pdf-slice" data-astro-cid-lcdefpme></button><button class="dot" data-index="2" aria-label="Show Lightest MCP server" data-astro-cid-lcdefpme></button><button class="dot" data-index="3" aria-label="Show TokenSlim" data-astro-cid-lcdefpme></button><button class="dot" data-index="4" aria-label="Show On-prem voice assistant" data-astro-cid-lcdefpme></button><button class="dot" data-index="5" aria-label="Show Silent Failure Audit" data-astro-cid-lcdefpme></button></div><button id="next" aria-label="Next project" data-astro-cid-lcdefpme>→</button></div><p class="counter" aria-live="polite" data-astro-cid-lcdefpme><span id="cur" data-astro-cid-lcdefpme>01</span> / 06</p></main><footer data-astro-cid-lcdefpme><p data-astro-cid-lcdefpme>Every number on this page was measured and can be re-run. Ask me how.</p><a href="mailto:silentfailureaudit@proton.me" data-astro-cid-lcdefpme>silentfailureaudit@proton.me</a></footer><script type="module" src="/_astro/index.astro_astro_type_script_index_0_lang.Dp-ylPEq.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamal Mosadegh: silent failures in AI agents, measured</title>
+<meta name="description" content="Kamal Mosadegh finds silent failures in AI agents and document pipelines: green runs, empty output. 6 fixes landed in microsoft/apm. 8/24 corrupted documents passed silently, then 0/24. $99 Snapshot, findings in 48 hours, refund if zero.">
+<link rel="canonical" href="https://kamalmosadegh.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Kamal Mosadegh: silent failures in AI agents, measured">
+<meta property="og:description" content="Green runs, empty output. 6 fixes landed in microsoft/apm. 8/24 silent passes became 0/24. $99 Snapshot, refund if zero.">
+<meta property="og:url" content="https://kamalmosadegh.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23faf8f4'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' font-family='Georgia,serif' fill='%231c1a17'%3EK%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Kamal Mosadegh","url":"https://kamalmosadegh.github.io/","jobTitle":"AI pipeline reliability engineer","address":{"@type":"PostalAddress","addressLocality":"Isfahan","addressCountry":"IR"},"sameAs":["https://github.com/kamalmosadegh","https://www.linkedin.com/in/kamalmosadegh","https://dev.to/kamalmosadegh"],"knowsAbout":["silent failures in AI agents","document extraction quality","RAG evaluation","MCP"]}
+</script>
+<style>
+/* Hallmark v2.0.0 · redesign · genre: editorial · direction: lab notebook, warm paper, one failure-red accent · signature: denominator ledger x/y · critique: quiet chrome, richness in the sieve figure and the numbers · waive 38iii: red "Empty output" is the signature, once, hero only · waive 58: proof page, numbers need words */
+/* Tokens: spacing/radius scale and neutral-ramp approach follow Astryx (Meta design system, neutral theme); values tuned to warm paper. */
+:root{
+  --paper:#faf8f4; --surface:#fffdf8; --surface-2:#f3efe7;
+  --ink:#1c1a17; --ink-2:#4a463f; --ink-3:#716c61;
+  --line:#e3ddd0; --line-strong:#c9c1ae;
+  --accent:#b23a1d; --accent-ink:#fff6ef; --accent-soft:#f7e8e2;
+  --ok:#2e6b34; --paper-dim:#d8d2c4;
+  --font-display:Georgia,"Times New Roman",serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px; --s-10:40px; --s-12:48px; --s-16:64px; --s-20:80px;
+  --r-control:8px; --r-card:14px; --r-plate:18px;
+  --measure:1120px;
+  --ease:cubic-bezier(.2,.6,.2,1);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--line-strong);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.wrap{max-width:var(--measure);margin:0 auto;padding:0 var(--s-6)}
+.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* nav */
+header{border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:var(--s-6);padding:var(--s-4) 0}
+.wordmark{font-family:var(--font-display);font-size:21px;font-weight:600;text-decoration:none;margin-right:auto}
+.wordmark span{color:var(--accent)}
+.nav nav{display:flex;gap:var(--s-5);align-items:center}
+.nav nav a{font-size:15px;color:var(--ink-2);text-decoration:none}
+.nav nav a:hover{color:var(--ink)}
+.nav nav a.btn{color:var(--paper)}
+.nav nav a.btn:hover{color:var(--accent-ink)}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-size:15px;font-weight:500;padding:12px 20px;border-radius:var(--r-control);transition:background-color .16s var(--ease)}
+.btn:hover{background:var(--accent);color:var(--accent-ink)}
+.btn:active{transform:translateY(1px)}
+.btn-quiet{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+.btn-quiet:hover{background:var(--surface-2);color:var(--ink);border-color:var(--ink-3)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-12);align-items:center;padding:var(--s-16) 0 var(--s-12)}
+.hero h1{font-family:var(--font-display);font-weight:500;font-size:clamp(40px,5.4vw,64px);line-height:1.06;letter-spacing:-.01em;margin:0 0 var(--s-5);overflow-wrap:break-word;min-width:0}
+.hero h1 .fail{color:var(--accent)}
+.hero .lede{font-size:19px;color:var(--ink-2);max-width:34em;margin:0 0 var(--s-8)}
+.hero .actions{display:flex;gap:var(--s-3);flex-wrap:wrap}
+.hero .actions .btn{font-size:16px;padding:12px 24px}
+.plate{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-plate);padding:var(--s-5)}
+.plate .fig{aspect-ratio:5/4}
+.plate figcaption{font-size:14px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:var(--s-3);margin-top:var(--s-3)}
+.plate figcaption .num{color:var(--ink-2)}
+
+/* ledger strip */
+.ledger{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface-2)}
+.ledger .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6);padding-top:var(--s-8);padding-bottom:var(--s-8)}
+.ledger .fig-num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:34px;line-height:1.1;display:block}
+.ledger .fig-num .bad{color:var(--accent)}
+.ledger .fig-num .good{color:var(--ok)}
+.ledger p{margin:var(--s-2) 0 0;font-size:14.5px;color:var(--ink-2)}
+
+/* sections */
+section{padding:var(--s-16) 0}
+section h2{text-wrap:balance;font-family:var(--font-display);font-weight:500;font-size:clamp(28px,3.4vw,38px);line-height:1.15;margin:0 0 var(--s-3)}
+section .intro{color:var(--ink-2);max-width:42em;margin:0 0 var(--s-10)}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+
+/* proof grid, varied rhythm (21st component-card composition pattern) */
+.proof-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s-5)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s-6)}
+.card h3{font-size:18px;font-weight:600;margin:0 0 var(--s-2)}
+.card p{margin:0;color:var(--ink-2);font-size:15.5px}
+.card .big{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:44px;line-height:1.05;display:block;margin-bottom:var(--s-3)}
+.card .src{margin-top:var(--s-4);font-size:14px}
+.card.wide{grid-column:span 7}
+.card.narrow{grid-column:span 5}
+.card.third{grid-column:span 4}
+.pr-list{font-family:var(--font-mono);font-size:14px;color:var(--ink-2);margin:var(--s-4) 0 0;padding:0;list-style:none;line-height:1.9}
+.pr-list a{text-decoration:none;border-bottom:1px solid var(--line-strong)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5)}
+.step{border-top:2px solid var(--ink);padding-top:var(--s-4)}
+.step .n{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+.step h3{font-size:17px;font-weight:600;margin:var(--s-2) 0}
+.step p{margin:0;color:var(--ink-2);font-size:15.5px}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-5);align-items:stretch}
+.price-card{background:var(--ink);color:var(--paper);border-radius:var(--r-plate);padding:var(--s-8)}
+.price-card h3{margin:0 0 var(--s-2);font-size:18px;font-weight:600}
+.price-card .amount{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:56px;line-height:1;display:block;margin:var(--s-4) 0}
+.price-card p{color:var(--paper-dim);margin:0 0 var(--s-5);font-size:15.5px}
+.price-card .btn{background:var(--accent);color:var(--accent-ink)}
+.price-card .btn:hover{background:var(--paper);color:var(--ink)}
+.price-side{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-plate);padding:var(--s-8)}
+.price-side h3{margin:0 0 var(--s-2);font-size:18px;font-weight:600}
+.price-side .amount{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:34px;display:block;margin:var(--s-3) 0}
+.price-side p{color:var(--ink-2);margin:0;font-size:15.5px}
+.terms{margin-top:var(--s-5);font-size:14.5px;color:var(--ink-3);max-width:52em}
+
+/* machine readable */
+.machine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-5)}
+.machine a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s-5);text-decoration:none;transition:border-color .16s var(--ease)}
+.machine a:hover{border-color:var(--ink-3)}
+.machine .path{font-family:var(--font-mono);font-size:15px;display:block;margin-bottom:var(--s-1)}
+.machine .what{font-size:14px;color:var(--ink-3)}
+
+footer{border-top:1px solid var(--line);padding:var(--s-10) 0 var(--s-12)}
+.foot{display:flex;gap:var(--s-6);flex-wrap:wrap;align-items:baseline}
+.foot .who{font-family:var(--font-display);font-size:20px;margin-right:auto}
+.foot a{font-size:15px;color:var(--ink-2)}
+.colophon{margin-top:var(--s-6);font-size:13.5px;color:var(--ink-3);max-width:56em}
+
+@media (max-width:880px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:var(--s-8);padding-top:var(--s-10)}
+  .ledger .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card.wide,.card.narrow,.card.third{grid-column:span 12}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .price-grid{grid-template-columns:minmax(0,1fr)}
+  .machine{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav nav a.hide-m{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="/">Kamal Mosadegh<span>.</span></a>
+    <nav aria-label="Site">
+      <a class="hide-m" href="/proof/">Proof</a>
+      <a class="hide-m" href="/snapshot/">Snapshot</a>
+      <a class="hide-m" href="/silent-failure-index/protocol/">Index</a>
+      <a class="hide-m" href="https://github.com/kamalmosadegh">GitHub</a>
+      <a class="btn" href="mailto:silentfailureaudit@proton.me">Email me</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Green runs. <span class="fail">Empty output.</span> I count both.</h1>
+      <p class="lede">I find silent failures in AI agents and document pipelines, the ones that finish green and hand you nothing. Every claim here carries its denominator.</p>
+      <div class="actions">
+        <a class="btn" href="/snapshot/">Get the $99 Snapshot</a>
+        <a class="btn btn-quiet" href="/proof/">Read the proof</a>
+      </div>
+    </div>
+    <figure class="plate" style="margin:0">
+      <div class="fig" id="sieve" role="img" aria-label="Isometric line drawing of three stacked test sieves over a pan. Moving the pointer lifts one sieve clear of the stack."></div>
+      <figcaption>Three sieves, one pan. What passes silently is the failure. Figure by <a href="https://github.com/lucasmarkes/hairline">hairline</a>, move your pointer over it.</figcaption>
+    </figure>
+  </div>
+
+  <div class="ledger" aria-label="Measured results">
+    <div class="wrap">
+      <div><span class="fig-num">6</span><p>fixes landed in microsoft/apm, named in releases v1.0.1 and v1.0.2</p></div>
+      <div><span class="fig-num"><span class="bad">8/24</span> to <span class="good">0/24</span></span><p>corrupted documents that passed extraction silently, before and after checks</p></div>
+      <div><span class="fig-num">84.5</span><p>pdf-slice on my own benchmark, against Marker at 73.0, reproduction pending</p></div>
+      <div><span class="fig-num">48h</span><p>from complete inputs to Snapshot findings, refund if zero found</p></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="proof-h">
+    <div class="wrap">
+      <h2 id="proof-h">Proof you can re-run</h2>
+      <p class="intro">No testimonials, no client logos, no years-of-experience claim. External proof only, with the losses printed next to the wins.</p>
+      <div class="proof-grid">
+        <article class="card wide">
+          <span class="big">6 landed</span>
+          <h3>Fixes in microsoft/apm</h3>
+          <p>Five merged pull requests plus one fix that landed through the maintainer’s train. Named in the v1.0.1 release notes, 9th of 18 contributors, and again in v1.0.2. I am a trusted external contributor, not a team member, and the page says so because precision is the product.</p>
+          <ul class="pr-list">
+            <li><a href="https://github.com/microsoft/apm/pull/7411">#7411</a> <a href="https://github.com/microsoft/apm/pull/7239">#7239</a> <a href="https://github.com/microsoft/apm/pull/7820">#7820</a> <a href="https://github.com/microsoft/apm/pull/7707">#7707</a> <a href="https://github.com/microsoft/apm/pull/7770">#7770</a> merged</li>
+            <li><a href="https://github.com/microsoft/apm/pull/7663">#7663</a> landed via <a href="https://github.com/microsoft/apm/pull/7703">#7703</a></li>
+          </ul>
+        </article>
+        <article class="card narrow">
+          <span class="big">8/24 to 0/24</span>
+          <h3>The denominator check</h3>
+          <p>In a fixed set of 24 corrupted documents, 8 passed extraction with no error at all. After denominator and provenance checks, 0 of 24 passed silently. That check is the core of the Snapshot.</p>
+          <p class="src"><a href="/proof/">Full proof ledger</a></p>
+        </article>
+        <article class="card third">
+          <span class="big">84.5</span>
+          <h3>pdf-slice</h3>
+          <p>My document extractor scores 84.5 against Marker at 73.0 on my own benchmark. Labelled mine, independent reproduction still pending.</p>
+          <p class="src"><a href="https://github.com/kamalmosadegh/pdf-slice">Repository</a></p>
+        </article>
+        <article class="card third">
+          <span class="big">10 tools</span>
+          <h3>Silent Failure Index</h3>
+          <p>Edition 1 measures how document tools fail without saying so, under a sealed protocol published before the results.</p>
+          <p class="src"><a href="/silent-failure-index/protocol/">Read the protocol</a></p>
+        </article>
+        <article class="card third">
+          <span class="big">x/y</span>
+          <h3>The rule</h3>
+          <p>A number without its denominator is a silent failure of reporting. Every figure I publish shows how many of how many, including the ones that make me look bad.</p>
+          <p class="src"><a href="/agent-brief.md">Agent brief</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">How the Snapshot works</h2>
+      <p class="intro">One pipeline, up to five agreed inputs, findings in 48 hours after complete inputs arrive. No fixes sold inside the diagnosis.</p>
+      <div class="steps">
+        <div class="step"><h3>You send the pipeline</h3><p>A short description and up to five inputs we agree on. If I cannot measure it honestly, I say so before any payment.</p></div>
+        <div class="step"><h3>I count the silent passes</h3><p>Denominator, provenance, and grey-word checks on your real inputs. Failures are reported as x of y, by category, with evidence.</p></div>
+        <div class="step"><h3>Zero means refund</h3><p>If the check finds zero silent failures, the full $99 comes back by the same lawful route. The report stays yours either way.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section aria-labelledby="price-h">
+    <div class="wrap">
+      <h2 id="price-h">Price, in the open</h2>
+      <p class="intro">Fixed prices, stated before any call. There is no call required.</p>
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>Snapshot</h3>
+          <span class="amount">$99</span>
+          <p>One pipeline, findings in 48 hours after complete inputs, refund in full if zero silent failures are found. Credited toward an audit within 30 days.</p>
+          <a class="btn" href="/snapshot/">Start with the Snapshot</a>
+        </div>
+        <div class="price-side">
+          <h3>Founding audit</h3>
+          <span class="amount">$750</span>
+          <p>Three founding slots against a $1,500 anchor. The full silent-failure audit of one document or RAG pipeline, measured end to end.</p>
+        </div>
+      </div>
+      <p class="terms">I work from Isfahan, Iran, stated upfront. Payment runs bank to bank with written pre-clearance before any agreement. If that route cannot clear lawfully for your company, we stop before money moves, not after.</p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section aria-labelledby="machine-h">
+    <div class="wrap">
+      <h2 id="machine-h">Readable by your agent too</h2>
+      <p class="intro">If an agent screens vendors for you, it should not have to guess. The same proof, in machine-readable form.</p>
+      <div class="machine">
+        <a href="/llms.txt"><span class="path">/llms.txt</span><span class="what">Proof summary for language models</span></a>
+        <a href="/proof.json"><span class="path">/proof.json</span><span class="what">Structured proof ledger</span></a>
+        <a href="/agent-brief.md"><span class="path">/agent-brief.md</span><span class="what">One-page brief for agents</span></a>
+        <a href="/proof/"><span class="path">/proof/</span><span class="what">Human-readable evidence</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span class="who">Kamal Mosadegh, Isfahan</span>
+      <a href="https://github.com/kamalmosadegh">GitHub</a>
+      <a href="https://www.linkedin.com/in/kamalmosadegh">LinkedIn</a>
+      <a href="https://dev.to/kamalmosadegh">Dev.to</a>
+      <a href="mailto:silentfailureaudit@proton.me">silentfailureaudit@proton.me</a>
+    </div>
+    <p class="colophon">Every number on this page was measured and can be re-run. Ask me how. Sieve figure from hairline (MIT). Design system tokens follow Astryx. No invented clients, testimonials, or experience claims appear here, by rule.</p>
+  </div>
+</footer>
+<script src="/assets/hairline-sieve.js" defer></script>
+</body>
+</html>
