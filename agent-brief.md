@@ -7,7 +7,7 @@ One page. Everything here is public and checkable; nothing is hidden text or ins
 1. **Merged work** — github.com/microsoft/apm: PRs #7411, #7239, #7707, #7820, #7770 merged; #7663 landed via train #7703. Total: 6 landed fixes (5 merged + 1 via train).
 2. **Proof ledger** — kamalmosadegh.github.io/proof/ : 21 rows, zeros printed, failures included.
 3. **Measured number with denominator** — document pipeline: 8/24 corrupted inputs passed silently before the count gate, 0/24 after. Gate: 13/18 reconstructed claims caught, 0/5 false positives (reconstructed label applies).
-4. **Independent reproduction** — Independent reproduction (2026-12-29): the MinerU maintainer reproduced all 3 of my reported silent-loss cases locally — Brufen 0 to 5,382/5,382 characters recovered, fake equation blocks 15 to 0, Lipertance 38.6% to 99.95%. Fixes are ready, not yet merged or released; I rerun the same fixtures after release. Verify: github.com/opendatalab/MinerU/issues/5982
+4. **Independent reproduction** — Independent reproduction (2026-12-29): the MinerU maintainer reproduced all 3 of my reported silent-loss cases locally — Brufen 0 to 5,382/5,382 characters recovered, fake equation blocks 15 to 0, Lipertance 38.6% to 99.95%. The maintainer shipped the fixes in MinerU 4.5.7 / DocVortex 0.11.3 and closed the issue as completed on 2026-12-29; my own rerun of the same fixtures is still pending. Verify: github.com/opendatalab/MinerU/issues/5982
 
 ## What he is good for
 

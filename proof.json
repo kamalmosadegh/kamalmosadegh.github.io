@@ -48,7 +48,7 @@
       "date": "2026-12-29",
       "fake_equation_blocks": "15 -> 0",
       "lipertance": "38.6% -> 99.95%",
-      "status": "maintainer reproduced all 3 cases; fixes ready, not yet merged or released",
+      "status": "maintainer reproduced all 3 cases, shipped fixes in MinerU 4.5.7 / DocVortex 0.11.3, closed issue as completed 2026-12-29; Kamal rerun pending",
       "verify": "https://github.com/opendatalab/MinerU/issues/5982"
     },
     "pdf_slice_benchmark": {

@@ -13,7 +13,7 @@
 
 - 6 fixes landed in microsoft/apm: 5 merged pull requests (#7411, #7239, #7707, #7820, #7770) plus 1 landed via maintainer train (#7663 via #7703). Verify: github.com/microsoft/apm/pulls?q=author%3Akamalmosadegh
 - Document pipeline measurement: 8/24 corrupted inputs passed silently before the count gate; 0/24 after.
-- Independent reproduction (2026-12-29): the MinerU maintainer reproduced all 3 of my reported silent-loss cases locally — Brufen 0 to 5,382/5,382 characters recovered, fake equation blocks 15 to 0, Lipertance 38.6% to 99.95%. Fixes are ready, not yet merged or released; I rerun the same fixtures after release. Verify: github.com/opendatalab/MinerU/issues/5982
+- Independent reproduction (2026-12-29): the MinerU maintainer reproduced all 3 of my reported silent-loss cases locally — Brufen 0 to 5,382/5,382 characters recovered, fake equation blocks 15 to 0, Lipertance 38.6% to 99.95%. The maintainer shipped the fixes in MinerU 4.5.7 / DocVortex 0.11.3 and closed the issue as completed on 2026-12-29; my own rerun of the same fixtures is still pending. Verify: github.com/opendatalab/MinerU/issues/5982
 - Silent-failure gate: 13/18 reconstructed failure claims caught, 0/5 false positives on clean controls. Label: reconstructed cases, not an independent benchmark.
 - pdf-slice benchmark score 84.5 vs 73.0 for the strongest compared tool (+11.5); independent reproductions of the 84.5 score: 0 so far.
 
