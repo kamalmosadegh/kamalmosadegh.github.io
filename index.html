@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kamal Mosadegh: silent failures in AI agents, measured</title>
-<meta name="description" content="Kamal Mosadegh finds silent failures in AI agents and document pipelines: green runs, empty output. 6 fixes landed in microsoft/apm. 8/24 corrupted documents passed silently, then 0/24. $99 Snapshot, findings in 48 hours, refund if zero.">
+<meta name="description" content="Kamal Mosadegh finds silent failures in AI agents and document pipelines: green runs, empty output. 6 fixes landed in microsoft/apm. 8/24 corrupted documents passed silently, then 0/24. $750 48-hour pilot on your samples, $0 if nothing is found.">
 <link rel="canonical" href="https://kamalmosadegh.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Kamal Mosadegh: silent failures in AI agents, measured">
-<meta property="og:description" content="Green runs, empty output. 6 fixes landed in microsoft/apm. 8/24 silent passes became 0/24. $99 Snapshot, refund if zero.">
+<meta property="og:description" content="Green runs, empty output. 6 fixes landed in microsoft/apm. 8/24 silent passes became 0/24. $750 48-hour pilot, $0 if nothing is found.">
 <meta property="og:url" content="https://kamalmosadegh.github.io/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23faf8f4'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' font-family='Georgia,serif' fill='%231c1a17'%3EK%3C/text%3E%3C/svg%3E">
@@ -157,7 +157,7 @@ footer{border-top:1px solid var(--line);padding:var(--s-10) 0 var(--s-12)}
     <a class="wordmark" href="/">Kamal Mosadegh<span>.</span></a>
     <nav aria-label="Site">
       <a class="hide-m" href="/proof/">Proof</a>
-      <a class="hide-m" href="/snapshot/">Snapshot</a>
+      <a class="hide-m" href="/snapshot/">Pilot</a>
       <a class="hide-m" href="/silent-failure-index/protocol/">Index</a>
       <a class="hide-m" href="https://github.com/kamalmosadegh">GitHub</a>
       <a class="btn" href="mailto:silentfailureaudit@proton.me">Email me</a>
@@ -171,7 +171,7 @@ footer{border-top:1px solid var(--line);padding:var(--s-10) 0 var(--s-12)}
       <h1>Green runs. <span class="fail">Empty output.</span> I count both.</h1>
       <p class="lede">I find silent failures in AI agents and document pipelines, the ones that finish green and hand you nothing. Every claim here carries its denominator.</p>
       <div class="actions">
-        <a class="btn" href="/snapshot/">Get the $99 Snapshot</a>
+        <a class="btn" href="/snapshot/">Start the $750 pilot</a>
         <a class="btn btn-quiet" href="/proof/">Read the proof</a>
       </div>
     </div>
@@ -184,9 +184,9 @@ footer{border-top:1px solid var(--line);padding:var(--s-10) 0 var(--s-12)}
   <div class="wrap teaser">
     <div>
       <h2>The 26-second proof</h2>
-      <p>6 fixes landed in microsoft/apm, named in releases v1.0.1 and v1.0.2. Trusted external contributor, not a team member. The same denominator check is the $99 Snapshot: findings in 48 hours, refund if zero silent failures found.</p>
+      <p>6 fixes landed in microsoft/apm, named in releases v1.0.1 and v1.0.2. Trusted external contributor, not a team member. The same denominator check is the $750 pilot: 48 hours on samples you already have, $0 if zero silent failures are found.</p>
       <div class="actions">
-        <a class="btn" href="/snapshot/">Get the $99 Snapshot</a>
+        <a class="btn" href="/snapshot/">Start the $750 pilot</a>
         <a class="btn btn-quiet" href="/teaser/">Open the teaser page</a>
       </div>
     </div>
@@ -198,7 +198,7 @@ footer{border-top:1px solid var(--line);padding:var(--s-10) 0 var(--s-12)}
       <div><span class="fig-num">6</span><p>fixes landed in microsoft/apm, named in releases v1.0.1 and v1.0.2</p></div>
       <div><span class="fig-num"><span class="bad">8/24</span> to <span class="good">0/24</span></span><p>corrupted documents that passed extraction silently, before and after checks</p></div>
       <div><span class="fig-num">84.5</span><p>pdf-slice on my own benchmark, against Marker at 73.0, reproduction pending</p></div>
-      <div><span class="fig-num">48h</span><p>from complete inputs to Snapshot findings, refund if zero found</p></div>
+      <div><span class="fig-num">48h</span><p>from complete sample inputs to pilot findings, $0 if zero found</p></div>
     </div>
   </div>
 
@@ -219,7 +219,7 @@ footer{border-top:1px solid var(--line);padding:var(--s-10) 0 var(--s-12)}
         <article class="card narrow">
           <span class="big">8/24 to 0/24</span>
           <h3>The denominator check</h3>
-          <p>In a fixed set of 24 corrupted documents, 8 passed extraction with no error at all. After denominator and provenance checks, 0 of 24 passed silently. That check is the core of the Snapshot. The agent-output version, the silent-pass rate, measured 12/24 before the gate and 2/24 after it.</p>
+          <p>In a fixed set of 24 corrupted documents, 8 passed extraction with no error at all. After denominator and provenance checks, 0 of 24 passed silently. That check is the core of the pilot. The agent-output version, the silent-pass rate, measured 12/24 before the gate and 2/24 after it.</p>
           <p class="src"><a href="/silent-pass-rate/">Silent-pass rate, measured</a> · <a href="/proof/">Full proof ledger</a></p>
         </article>
         <article class="card third">
@@ -248,12 +248,12 @@ footer{border-top:1px solid var(--line);padding:var(--s-10) 0 var(--s-12)}
 
   <section aria-labelledby="how-h">
     <div class="wrap">
-      <h2 id="how-h">How the Snapshot works</h2>
-      <p class="intro">One pipeline, up to five agreed inputs, findings in 48 hours after complete inputs arrive. No fixes sold inside the diagnosis.</p>
+      <h2 id="how-h">How the $750 pilot works</h2>
+      <p class="intro">Sample-only: one pipeline, up to five agreed sample inputs you already have, findings in 48 hours after complete inputs arrive. No production access, no fixes sold inside the measurement. Three founding slots.</p>
       <div class="steps">
-        <div class="step"><h3>You send the pipeline</h3><p>A short description and up to five inputs we agree on. If I cannot measure it honestly, I say so before any payment.</p></div>
+        <div class="step"><h3>You send samples</h3><p>A short description and up to five sample inputs we agree on. If I cannot measure it honestly, I say so before any payment.</p></div>
         <div class="step"><h3>I count the silent passes</h3><p>Denominator, provenance, and grey-word checks on your real inputs. Failures are reported as x of y, by category, with evidence.</p></div>
-        <div class="step"><h3>Zero means refund</h3><p>If the check finds zero silent failures, the full $99 comes back by the same lawful route. The report stays yours either way.</p></div>
+        <div class="step"><h3>Zero means $0</h3><p>If the pilot finds zero silent failures in the agreed samples, the price is $0 on the full amount: anything paid comes back by the same lawful route, and the report stays yours either way.</p></div>
       </div>
     </div>
   </section>
@@ -266,15 +266,15 @@ footer{border-top:1px solid var(--line);padding:var(--s-10) 0 var(--s-12)}
       <p class="intro">Fixed prices, stated before any call. There is no call required.</p>
       <div class="price-grid">
         <div class="price-card">
-          <h3>Snapshot</h3>
-          <span class="amount">$99</span>
-          <p>One pipeline, findings in 48 hours after complete inputs, refund in full if zero silent failures are found. Credited toward an audit within 30 days.</p>
-          <a class="btn" href="/snapshot/">Start with the Snapshot</a>
+          <h3>48-hour pilot</h3>
+          <span class="amount">$750</span>
+          <p>Three founding slots. Sample-only measurement of one document or RAG pipeline, findings in 48 hours after complete sample inputs arrive. $0 if zero silent failures are found, on the full amount.</p>
+          <a class="btn" href="/snapshot/">Start the $750 pilot</a>
         </div>
         <div class="price-side">
-          <h3>Founding audit</h3>
-          <span class="amount">$750</span>
-          <p>Three founding slots against a $1,500 anchor. The full silent-failure audit of one document or RAG pipeline, measured end to end.</p>
+          <h3>Paid diagnostic</h3>
+          <span class="amount">$99</span>
+          <p>Not sure the pilot fits? The $99 diagnostic is a smaller paid check, credited in full toward the $750 pilot within 14 days.</p>
         </div>
       </div>
       <p class="terms">I work from Isfahan, Iran, stated upfront. Payment runs bank to bank with written pre-clearance before any agreement. If that route cannot clear lawfully for your company, we stop before money moves, not after.</p>

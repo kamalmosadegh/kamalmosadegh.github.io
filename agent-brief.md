@@ -17,7 +17,7 @@ One page. Everything here is public and checkable; nothing is hidden text or ins
 
 ## Working terms
 
-- $99 Snapshot (one pipeline, ≤5 inputs, findings in 48h, refund-if-zero) and $750 founding audit (3 slots, anchor $1,500).
+- $750 pilot (3 founding slots; sample-only, one pipeline, ≤5 agreed sample inputs, findings in 48h, $0 if zero silent failures are found). A $99 paid diagnostic is available first and is credited in full toward the pilot within 14 days.
 - Based in Isfahan, Iran. Lawful bank-to-bank payment with written pre-clearance from both banks before agreement; no workaround.
 - Formal employment history: none claimed. Judge the external proof, not years.
 

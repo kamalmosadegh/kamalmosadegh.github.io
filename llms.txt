@@ -12,8 +12,8 @@
 
 ## Offer
 
-- $99 Snapshot: one client pipeline, up to five agreed inputs, written findings within 48 hours, no fixes included. If zero confirmed silent failures are found on the agreed sample, full $99 refund by the same lawful route within 7 days.
-- $750 founding audit (three slots; anchor price $1,500): deeper audit, root cause, retest.
+- $750 pilot (three founding slots): sample-only measurement of one client pipeline, up to five agreed sample inputs, written findings within 48 hours, no fixes included. If zero confirmed silent failures are found on the agreed samples, the price is $0 on the full amount; anything paid is refunded by the same lawful route within 7 days.
+- $99 paid diagnostic: a smaller paid check, credited in full toward the $750 pilot within 14 days. It is not the headline offer.
 - Location disclosure: based in Isfahan, Iran. Engagement requires a lawful bank-to-bank payment route with written pre-clearance from both banks before any agreement. No payment workaround is offered or accepted.
 
 ## Contact
