@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free silent-miss count on one sample — Kamal Mosadegh</title>
+<meta name="description" content="Send one sample from your AI agent or document pipeline and get a free count, with denominator, of output that passed silently empty, wrong, or incomplete. Count only; the fix is the $750 pilot, $0 if nothing is found.">
+<link rel="canonical" href="https://kamalmosadegh.github.io/free-count/">
+<meta property="og:title" content="Free silent-miss count on one sample">
+<meta property="og:description" content="One sample in, one measured count out: green runs whose output is empty, wrong, or incomplete. 8/24 passed silently in my test, then 0/24. 6 fixes landed in microsoft/apm.">
+<meta property="og:url" content="https://kamalmosadegh.github.io/free-count/">
+<style>body{margin:0;background:#faf8f4;color:#1c1a17;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}.wrap{max-width:820px;margin:0 auto;padding:32px 24px 64px}h1{font-family:Georgia,serif;font-size:34px;line-height:1.2}h2{font-family:Georgia,serif;font-size:22px;margin-top:36px}a{color:#1c1a17}</style>
+</head><body><main class="wrap">
+<p><a href="/">Kamal Mosadegh</a> · <a href="/proof/">Proof ledger</a> · <a href="/answers/">Answers</a></p>
+<h1>Free silent-miss count on one sample</h1>
+<p>Your AI agent or document pipeline reports success. Some of that output is empty, wrong, or incomplete, and nothing alerts you, because the run was green. I count exactly that: output that passed silently, checked independently against what it was supposed to produce.</p>
+
+<section><h2>What you get, free</h2>
+<p>Send one sample. You get back a count with its denominator: how many checked units passed silently empty, wrong, or incomplete, out of how many checked. A number without a denominator is not a measurement, so the denominator is always printed. The count is free. It does not include the fix.</p></section>
+
+<section><h2>How it works</h2>
+<p>1. Email one sample to <a href="mailto:silentfailureaudit@proton.me">silentfailureaudit@proton.me</a>. Redacted is fine: a document and its extraction, an agent run and its output, a batch result and what it should have contained.</p>
+<p>2. Within 2 business days you receive the count, with denominator, and which units failed silently.</p>
+<p>3. If the count is zero, you owe nothing and you have a measured zero. If it is not zero, the next step is yours to choose.</p>
+<p>I take 3 free counts per week. When the week's three are taken, the next sample waits for the following week.</p></section>
+
+<section><h2>Measured proof</h2>
+<p>In my document-pipeline test, 8 of 24 corrupted inputs passed silently before a count gate was added, and 0 of 24 after. Six of my fixes have landed in microsoft/apm: 5 merged pull requests plus 1 landed via a maintainer train, named in releases v1.0.1 and v1.0.2. The full ledger, zeros included, is on the <a href="/proof/">proof page</a>.</p></section>
+
+<section><h2>Where the fix lives</h2>
+<p>The free count tells you whether silent misses exist in one sample. Fixing them is the $750 pilot: sample-only measurement of one pipeline, up to five agreed samples, written findings, and $0 with a full refund if nothing is found on the agreed samples. Details on the <a href="/snapshot/">pilot page</a>.</p></section>
+
+<section><h2>Location and payment, upfront</h2>
+<p>I am based in Isfahan, Iran. The free count needs no payment. If you later choose the pilot, payment is bank-to-bank with written pre-clearance agreed before any work starts, so there are no surprises at invoice time.</p></section>
+
+<p><a href="mailto:silentfailureaudit@proton.me?subject=Free%20silent-miss%20count%20%E2%80%94%20one%20sample">Send one sample for a free count</a></p>
+</main></body></html>

@@ -4,6 +4,7 @@
 
 ## Key pages
 
+- [Free silent-miss count](https://kamalmosadegh.github.io/free-count/): send one sample (redacted ok) to silentfailureaudit@proton.me, get a count with denominator of output that passed silently empty, wrong, or incomplete, within 2 business days. Count only, 3 per week; the fix is the $750 pilot, $0 if nothing is found.
 - [Answers for buyers](https://kamalmosadegh.github.io/answers/): direct answers with denominators — silent failure definition, 8/24 to 0/24, $750 pilot terms, Iran and bank pre-clearance disclosure.
 - [Proof ledger](https://kamalmosadegh.github.io/proof/): every claim with its verification route, zeros printed.
 - [Silent-pass rate](https://kamalmosadegh.github.io/silent-pass-rate/): green runs independently verified empty, wrong, or incomplete, divided by all green runs; 12/24 before the gate, 2/24 after on public fixtures.
