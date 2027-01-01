@@ -4,7 +4,7 @@
 
 ## Key pages
 
-- [Free silent-miss count](https://kamalmosadegh.github.io/free-count/): send one sample (redacted ok) to silentfailureaudit@proton.me, get a count with denominator of output that passed silently empty, wrong, or incomplete, within 2 business days. Count only, 3 per week; the fix is the $750 pilot, $0 if nothing is found.
+- [Free instant silent-miss count](https://kamalmosadegh.github.io/free-count/): paste extracted text/markdown, get an instant in-browser counted report with denominators (empty cells, missing sequence numbers, empty sections); nothing uploaded. Step 2: $99 diagnostic on a sample set, credited in full toward the $750 sample-only pilot ($0/full refund if nothing found). Iran based, bank-to-bank written pre-clearance before any contract. Contact silentfailureaudit@proton.me, 3 human diagnostics/week.
 - [Answers for buyers](https://kamalmosadegh.github.io/answers/): direct answers with denominators — silent failure definition, 8/24 to 0/24, $750 pilot terms, Iran and bank pre-clearance disclosure.
 - [Proof ledger](https://kamalmosadegh.github.io/proof/): every claim with its verification route, zeros printed.
 - [Silent-pass rate](https://kamalmosadegh.github.io/silent-pass-rate/): green runs independently verified empty, wrong, or incomplete, divided by all green runs; 12/24 before the gate, 2/24 after on public fixtures.
